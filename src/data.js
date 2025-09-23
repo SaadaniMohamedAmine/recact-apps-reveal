@@ -1,4 +1,4 @@
- export const glassesData = [
+export const glassesData = [
   {
     id: 1,
     name: "Aviator Classic",
@@ -7,8 +7,9 @@
     discount: 10,
     inStock: true,
     rating: 4.5,
-    image: "https://images.unsplash.com/photo-1585391584745-994b5c1f7a6b?auto=format&fit=crop&w=800&q=80",
-    description: "Classic aviator sunglasses with metal frame."
+    image:
+      "https://firebasestorage.googleapis.com/v0/b/salinaka-ecommerce.appspot.com/o/products%2F7l3FMZqY8JdfssalDgx2?alt=media&token=be15689c-e12c-4829-9d78-32395ef1e3f7",
+    description: "Classic aviator sunglasses with metal frame.",
   },
   {
     id: 2,
@@ -18,8 +19,9 @@
     discount: 15,
     inStock: true,
     rating: 4.7,
-    image: "https://images.unsplash.com/photo-1601918774946-2589c8a1a12c?auto=format&fit=crop&w=800&q=80",
-    description: "Iconic wayfarer sunglasses for everyday wear."
+    image:
+      "https://firebasestorage.googleapis.com/v0/b/salinaka-ecommerce.appspot.com/o/products%2FALz5M4DI7MF7CdZrq3gS?alt=media&token=8d33ea34-2de3-466b-9b3d-27015e9cd540",
+    description: "Iconic wayfarer sunglasses for everyday wear.",
   },
   {
     id: 3,
@@ -29,8 +31,9 @@
     discount: 5,
     inStock: false,
     rating: 4.3,
-    image: "https://images.unsplash.com/photo-1606813909027-5a3e5e0e3276?auto=format&fit=crop&w=800&q=80",
-    description: "Retro Clubmaster sunglasses with acetate and metal frame."
+    image:
+      "https://firebasestorage.googleapis.com/v0/b/salinaka-ecommerce.appspot.com/o/products%2FLIu8tS4yHSU28Xi8BXCj?alt=media&token=31e796ad-dbd6-4e4f-a8a9-192f5158684a",
+    description: "Retro Clubmaster sunglasses with acetate and metal frame.",
   },
   {
     id: 4,
@@ -40,8 +43,9 @@
     discount: 0,
     inStock: true,
     rating: 4.4,
-    image: "https://images.unsplash.com/photo-1602526218072-b25a20f77de4?auto=format&fit=crop&w=800&q=80",
-    description: "Round metal sunglasses for a vintage look."
+    image:
+      "https://firebasestorage.googleapis.com/v0/b/salinaka-ecommerce.appspot.com/o/products%2FYVPdTsyxJybMCsdKpXhq?alt=media&token=23d7673c-a0bf-4dcb-89f1-8482446b56be",
+    description: "Round metal sunglasses for a vintage look.",
   },
   {
     id: 5,
@@ -51,8 +55,9 @@
     discount: 20,
     inStock: true,
     rating: 4.8,
-    image: "https://images.unsplash.com/photo-1603791445824-0050bd436b4e?auto=format&fit=crop&w=800&q=80",
-    description: "High-performance polarized sports sunglasses."
+    image:
+      "https://firebasestorage.googleapis.com/v0/b/salinaka-ecommerce.appspot.com/o/products%2FYVPdTsyxJybMCsdKpXhq?alt=media&token=23d7673c-a0bf-4dcb-89f1-8482446b56be",
+    description: "High-performance polarized sports sunglasses.",
   },
   {
     id: 6,
@@ -62,8 +67,9 @@
     discount: 10,
     inStock: true,
     rating: 4.6,
-    image: "https://images.unsplash.com/photo-1617042375875-776f0c1a72ed?auto=format&fit=crop&w=800&q=80",
-    description: "Luxurious oversized sunglasses for a glamorous look."
+    image:
+      "https://firebasestorage.googleapis.com/v0/b/salinaka-ecommerce.appspot.com/o/products%2FYZ7LM3vZjWbIIJH2tgEb?alt=media&token=5e722063-a792-4502-9f6e-c3df1581aa9c",
+    description: "Luxurious oversized sunglasses for a glamorous look.",
   },
   {
     id: 7,
@@ -73,8 +79,9 @@
     discount: 12,
     inStock: true,
     rating: 4.7,
-    image: "https://images.unsplash.com/photo-1604014238727-73a4f5f9f3b7?auto=format&fit=crop&w=800&q=80",
-    description: "Stylish cat-eye sunglasses for a chic statement."
+    image:
+      "https://firebasestorage.googleapis.com/v0/b/salinaka-ecommerce.appspot.com/o/products%2FALz5M4DI7MF7CdZrq3gS?alt=media&token=8d33ea34-2de3-466b-9b3d-27015e9cd540",
+    description: "Stylish cat-eye sunglasses for a chic statement.",
   },
   {
     id: 8,
@@ -84,7 +91,8 @@
     discount: 8,
     inStock: true,
     rating: 4.5,
-    image: "https://images.unsplash.com/photo-1622202173876-8f2cdd5b43df?auto=format&fit=crop&w=800&q=80",
-    description: "Modern vintage-inspired square sunglasses."
-  }
+    image:
+      "https://firebasestorage.googleapis.com/v0/b/salinaka-ecommerce.appspot.com/o/products%2F7l3FMZqY8JdfssalDgx2?alt=media&token=be15689c-e12c-4829-9d78-32395ef1e3f7",
+    description: "Modern vintage-inspired square sunglasses.",
+  },
 ];

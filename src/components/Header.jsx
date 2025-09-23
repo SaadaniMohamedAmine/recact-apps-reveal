@@ -1,6 +1,6 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBagShopping } from "@fortawesome/free-solid-svg-icons";
-import { NavLink,Link } from "react-router";
+import { NavLink, Link } from "react-router";
 
 const navItems = [
   {
@@ -37,16 +37,13 @@ const Header = () => {
             />
           </a>
           <nav class=" flex flex-wrap items-center text-base justify-center">
-            {/* <a class="mr-5 hover:text-white">Home</a>
-            <a class="mr-5 hover:text-white">Shop</a>
-            <a class="mr-5 hover:text-white">Featured</a>
-            <a class="mr-5 hover:text-white">Recommended</a> */}
             {navItems.map((item) => (
               <NavLink
                 to={item.url}
                 className={({ isActive }) =>
                   isActive ? "text-black mr-5" : "text-gray-300 mr-5"
                 }
+                key={item.name}
               >
                 {item.name}
               </NavLink>
