@@ -1,17 +1,19 @@
-import React from "react";
+import React, { useContext } from "react";
 import { Routes, Route } from "react-router";
 import Home from "./pages/Home";
 import Featured from "./components/Featured";
 import Login from "./components/Login";
 import Recommended from "./components/Recommended";
 import Register from "./components/Register";
-import Shop from "./components/Shop";
+import Shop from "./pages/Shop";
 import Layout from "./components/Layout";
-import { ProdsProvider } from "./ProductsContext";
+import Basket from "./components/Basket";
+import { ProdsContext } from "./ProductsContext";
 
 const App = () => {
+  const { openBasket } = useContext(ProdsContext);
   return (
-    <ProdsProvider>
+    <div className="relative">
       <Layout>
         <Routes>
           <Route index element={<Home />} />
@@ -22,7 +24,8 @@ const App = () => {
           <Route path="register" element={<Register />} />
         </Routes>
       </Layout>
-    </ProdsProvider>
+      {openBasket && <Basket />}
+    </div>
   );
 };
 

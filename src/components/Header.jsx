@@ -1,6 +1,8 @@
+import { useContext } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBagShopping } from "@fortawesome/free-solid-svg-icons";
 import { NavLink, Link } from "react-router";
+import { ProdsContext } from "../ProductsContext";
 
 const navItems = [
   {
@@ -22,21 +24,24 @@ const navItems = [
 ];
 
 const Header = () => {
+  const { glasses, setOpenBasket } = useContext(ProdsContext);
+  const glassesInBasket = glasses.filter((item) => item.inBasket === true);
+  const handleOpenBasket = () => setOpenBasket(true);
   return (
-    <header class="text-gray-400 bg-gray-100 body-font px-10 py-2">
+    <header className="text-gray-400 bg-gray-100 body-font px-10 py-2">
       <div
-        class="container mx-auto flex flex-wrap  flex-col md:flex-row items-center justify-between"
+        className="container mx-auto flex flex-wrap  flex-col md:flex-row items-center justify-between"
         bis_skin_checked="1"
       >
         <div className="flex gap-6">
-          <a class="flex title-font font-medium items-center text-white mb-4 md:mb-0">
+          <a className="flex title-font font-medium items-center text-white mb-4 md:mb-0">
             <img
               src="https://salinaka-ecommerce.web.app/images/logo-full.059e10fa5fedbfb65165e7565ed3936f.png"
               alt=""
               className=" h-12"
             />
           </a>
-          <nav class=" flex flex-wrap items-center text-base justify-center">
+          <nav className=" flex flex-wrap items-center text-base justify-center">
             {navItems.map((item) => (
               <NavLink
                 to={item.url}
@@ -57,13 +62,20 @@ const Header = () => {
               type="text"
               id="footer-field"
               name="footer-field"
-              class="bg-white rounded border bg-opacity-40 border-gray-300 focus:bg-transparent focus:ring-1 focus:ring-gray-400 focus:border-gray-400 text-base outline-none text-black py-1 px-3 leading-8 transition-colors duration-200 ease-in-out"
+              className="bg-white rounded border bg-opacity-40 border-gray-300 focus:bg-transparent focus:ring-1 focus:ring-gray-400 focus:border-gray-400 text-base outline-none text-black py-1 px-3 leading-8 transition-colors duration-200 ease-in-out"
             />
-            <FontAwesomeIcon
-              icon={faBagShopping}
-              className="text-black text-xl mx-3 cursor-pointer"
-            />
-
+            <div className="relative">
+              <FontAwesomeIcon
+                icon={faBagShopping}
+                className="text-black text-xl mx-3 cursor-pointer"
+                onClick={handleOpenBasket}
+              />
+              {glassesInBasket.length >0 && (
+                <span className="absolute -top-3 -right-0 bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">
+                  {glassesInBasket.length}
+                </span>
+              )}
+            </div>
             <div className="flex justify-center items-center gap-3 text-sm">
               <button className=" cursor-pointer inline-flex items-center bg-black text-white border-0 py-2 px-3 focus:outline-none hover:bg-gray-700 text-sm mt-4 md:mt-0">
                 <Link to="/register">Sign Up</Link>

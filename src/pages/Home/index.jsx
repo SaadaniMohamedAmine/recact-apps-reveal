@@ -8,7 +8,7 @@ const index = () => {
   const navigate = useNavigate();
   const handleNavigateToShopPage = () => navigate("/shop");
   return (
-    <div className="px-20">
+    <div className="px-40">
       <Hero
         title="See everything with Clarity"
         text="Buying eyewear should leave you happy and good-looking, with money in your pocket. Glasses, sunglasses, and contacts—we’ve got your eyes covered."

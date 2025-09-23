@@ -5,8 +5,9 @@ import { glassesData } from "./data";
 export const ProdsContext = createContext();
 export const ProdsProvider = ({ children }) => {
   const [glasses, setGlasses] = useState(glassesData);
+  const [openBasket, setOpenBasket]=useState(false)
   return (
-    <ProdsContext.Provider value={{ glasses, setGlasses }}>
+    <ProdsContext.Provider value={{ glasses, setGlasses, openBasket, setOpenBasket }}>
       {children}
     </ProdsContext.Provider>
   );
