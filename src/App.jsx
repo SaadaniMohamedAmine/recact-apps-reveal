@@ -1,10 +1,25 @@
 import React from "react";
+import { Routes, Route } from "react-router";
+import Home from "./components/Home";
+import Featured from "./components/Featured";
+import Login from "./components/Login";
+import Recommended from "./components/Recommended";
+import Register from "./components/Register";
+import Shop from "./components/Shop";
+import Layout from "./components/Layout";
 
 const App = () => {
   return (
-    <div>
-      <h1 className="text-3xl text-red-500 font-bold underline">Hello world!</h1>
-    </div>
+    <Layout>
+      <Routes>
+        <Route index element={<Home />} />
+        <Route path="shop" element={<Shop />} />
+        <Route path="recommended" element={<Recommended />} />
+        <Route path="featured" element={<Featured />} />
+        <Route path="login" element={<Login />} />
+        <Route path="register" element={<Register />} />
+      </Routes>
+    </Layout>
   );
 };
 
