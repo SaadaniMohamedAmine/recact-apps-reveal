@@ -6,7 +6,7 @@ import {
   faGoogle,
 } from "@fortawesome/free-brands-svg-icons";
 import { toast } from "react-toastify";
-import { useNavigate } from "react-router";
+import { useNavigate, Link } from "react-router";
 import {
   GoogleAuthProvider,
   signInWithPopup,
@@ -189,9 +189,9 @@ const Login = () => {
                         <p className="mb-0 mr-2 text-sm">
                           Don't have an account?
                         </p>
-                        <span className="light text-sm underline font-bold">
+                        <Link to="/register" className="light text-sm underline font-bold">
                           Register
-                        </span>
+                        </Link>
                       </div>
                     </form>
                   </div>
