@@ -4,7 +4,7 @@ import { IoIosPersonAdd } from "react-icons/io";
 import { getAllUsers } from "../actions";
 import Spinner from "./Spinner";
 import User from "./User";
-import Dialog from "./Dialog";
+import AddNewUser from "./AddNewUser";
 
 const Users = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -32,7 +32,7 @@ const Users = () => {
       <div className="grid grid-cols-4 md:grid-cols-3 lg:grid-cols-4 gap-10">
         {users && users.map((user) => <User user={user} key={user.id} />)}
       </div>
-      <Dialog isOpen={isOpen} setIsOpen={setIsOpen} />
+      <AddNewUser isOpen={isOpen} setIsOpen={setIsOpen} />
     </div>
   );
 };
