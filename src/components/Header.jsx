@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router";
 
 const Header = () => {
   return (
@@ -7,7 +8,7 @@ const Header = () => {
         className="container mx-auto flex flex-wrap px-5 py-3 flex-col md:flex-row items-center"
         bis_skin_checked="1"
       >
-        <a className="flex title-font font-medium items-center text-white mb-4 md:mb-0">
+        <Link to="/" className="flex title-font font-medium items-center text-white mb-4 md:mb-0">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
@@ -21,10 +22,10 @@ const Header = () => {
             <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
           </svg>
           <span className="ml-3 text-xl">Tailblocks</span>
-        </a>
+        </Link>
         <nav className="md:ml-auto md:mr-auto flex flex-wrap items-center text-base justify-center">
-          <a className="mr-5 hover:text-white">First Link</a>
-          <a className="mr-5 hover:text-white">Second Link</a>
+          <Link to="/users" className="mr-5 hover:text-white">Users</Link>
+          <Link to="/investigate" className="mr-5 hover:text-white">Investigate</Link>
           <a className="mr-5 hover:text-white">Third Link</a>
           <a className="mr-5 hover:text-white">Fourth Link</a>
         </nav>
