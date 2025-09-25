@@ -1,10 +1,22 @@
-import React from "react";
+import React, { Suspense } from "react";
+import { Routes, Route } from "react-router";
+import Main from "./components/Main";
+import Users from "./components/Users";
+import Investigate from "./components/Investigate";
+import Layout from "./components/Layout";
+import Spinner from "./components/Spinner";
 
 const App = () => {
   return (
-    <div>
-      <h1 className="text-3xl text-red-500 font-bold underline">Hello world!</h1>
-    </div>
+    <Layout>
+      <Suspense fallback={<Spinner />}>
+        <Routes>
+          <Route index element={<Main />} />
+          <Route path="users" element={<Users />} />
+          <Route path="investigate" element={<Investigate />} />
+        </Routes>
+      </Suspense>
+    </Layout>
   );
 };
 
