@@ -8,6 +8,7 @@ const Users = () => {
   const { data: users, isLoading } = useQuery({
     queryKey: ["users"],
     queryFn: () => getAllUsers(),
+    refetchOnWindowFocus: false,
   });
   return (
     <div className="px-30 py-24">
