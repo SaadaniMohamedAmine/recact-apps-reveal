@@ -1,5 +1,4 @@
-const baseUrl =
-  "https://my-json-server.typicode.com/SaadaniMohamedAmine/dummy-server/users";
+const baseUrl ="http://localhost:3001/users"
 
 export const getAllUsers = async () => {
   const res = await fetch(baseUrl);
