@@ -8,14 +8,17 @@ const Header = () => {
         className="container mx-auto flex flex-wrap px-5 py-3 flex-col md:flex-row items-center"
         bis_skin_checked="1"
       >
-        <Link to="/" className="flex title-font font-medium items-center text-white mb-4 md:mb-0">
+        <Link
+          to="/"
+          className="flex title-font font-medium items-center text-white mb-4 md:mb-0"
+        >
           <svg
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
             stroke="currentColor"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
+            trokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2"
             className="w-8 h-8 text-white p-2 bg-indigo-500 rounded-full"
             viewBox="0 0 24 24"
           >
@@ -24,9 +27,15 @@ const Header = () => {
           <span className="ml-3 text-xl">Tailblocks</span>
         </Link>
         <nav className="md:ml-auto md:mr-auto flex flex-wrap items-center text-base justify-center">
-          <Link to="/" className="mr-5 hover:text-white">Home</Link>
-          <Link to="/users" className="mr-5 hover:text-white">Users </Link>
-          <Link to="/invest" className="mr-5 hover:text-white">Check</Link>
+          <Link to="/" className="mr-5 hover:text-white">
+            Home
+          </Link>
+          <Link to="/users" className="mr-5 hover:text-white">
+            Users{" "}
+          </Link>
+          <Link to="/invest" className="mr-5 hover:text-white">
+            Check
+          </Link>
           <a className="mr-5 hover:text-white">Fourth Link</a>
         </nav>
         <button className="inline-flex items-center bg-gray-800 border-0 py-1 px-3 focus:outline-none hover:bg-gray-700 rounded text-base mt-4 md:mt-0">
@@ -34,9 +43,9 @@ const Header = () => {
           <svg
             fill="none"
             stroke="currentColor"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
+            trokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2"
             className="w-4 h-4 ml-1"
             viewBox="0 0 24 24"
           >

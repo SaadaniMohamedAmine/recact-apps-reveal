@@ -15,7 +15,6 @@ const Users = () => {
     queryKey: ["users"],
     queryFn: () => getAllUsers(),
     refetchOnWindowFocus: false,
-    refetchOnMount: false
   });
   return (
     <div className="px-30 py-24">

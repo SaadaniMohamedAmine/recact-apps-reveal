@@ -1,7 +1,9 @@
 import React, { useState } from "react";
 import { v4 as uuidv4 } from "uuid";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import Dialog from "./Dialog";
+import { addNewUser } from "../actions";
 
 const AddNewUser = ({ isOpen, setIsOpen }) => {
   const [formData, setFormData] = useState({
@@ -9,21 +11,41 @@ const AddNewUser = ({ isOpen, setIsOpen }) => {
     username: "",
     email: "",
     id: uuidv4(),
-    country:"" 
+    country: "",
   });
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
+  //Handle pst request
+
+  const queryClient = useQueryClient();
+
+  const mutation = useMutation({
+    mutationKey: ["addUser"],
+    mutationFn: () => addNewUser(formData),
+    onSuccess: (data) => {
+      // Invalidate and refetch users list
+      queryClient.invalidateQueries(["users"]);
+      toast.success("New User is added !!!");
+      console.log("the data from the request is :", data)
+      setIsOpen(false);
+    },
+    onError: (error) => {
+      toast.error("Error adding user: " + error.message);
+    },
+  });
+
   // Handle submit
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log("Form submitted:", formData);
-    setFormData({ name: "", username: "", email: "" });
-    toast.success("New User is added !!!")
-    setIsOpen(false)
+    // Add new user via mutation
+    mutation.mutate(formData);
+    // Clear form
+    // setFormData({ name: "", username: "", email: "", country: "", id: uuidv4() });
   };
+
   return (
     <Dialog
       title="Add new User to the list"
@@ -82,15 +104,18 @@ const AddNewUser = ({ isOpen, setIsOpen }) => {
               className="w-full bg-gray-100 rounded border bg-opacity-40 border-gray-700 focus:bg-transparent focus:ring-2 focus:ring-indigo-900 focus:border-indigo-500 text-base outline-none text-black py-1 px-3 leading-8 transition-colors duration-200 ease-in-out"
             />
           </div>
-           <div>
-            <label htmlFor="country" className="block text-gray-300 text-sm mb-2">
+          <div>
+            <label
+              htmlFor="country"
+              className="block text-gray-300 text-sm mb-2"
+            >
               Country
             </label>
             <input
               type="text"
               id="country"
               name="country"
-              value={formData.email}
+              value={formData.country}
               onChange={handleChange}
               required
               className="w-full bg-gray-100 rounded border bg-opacity-40 border-gray-700 focus:bg-transparent focus:ring-2 focus:ring-indigo-900 focus:border-indigo-500 text-base outline-none text-black py-1 px-3 leading-8 transition-colors duration-200 ease-in-out"
