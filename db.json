@@ -23,10 +23,17 @@
     },
     {
       "id": "6",
-      "name": "Mrs. Dennis Schulist",
+      "name": "Dennis Schulist",
       "username": "Leopoldo_Corkery",
       "email": "Karley_Dach@jasper.info",
       "country": "France"
+    },
+    {
+      "id": "8bdab957-6e88-4469-a930-ccd5cdd142fa",
+      "name": "Salma",
+      "username": "saloumana",
+      "email": "salma@ggmail.com",
+      "country": "Marocco"
     }
   ]
 }

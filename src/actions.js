@@ -42,3 +42,24 @@ export const deleteUser = async (id) => {
   // JSON Server returns empty object {} on success
   return { id };
 };
+
+// Update User
+export const updateUser = async (user) => {
+  const { id, name, username, email, country } = user;
+
+  const res = await fetch(`${baseUrl}/${id}`, {
+    method: "PATCH", // PATCH updates only the fields you send
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ name, username, email, country }),
+  });
+
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(text || `Failed to update user with id ${id}`);
+  }
+
+  const data = await res.json();
+  return data;
+};
