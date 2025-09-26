@@ -15,6 +15,7 @@ const Users = () => {
     queryKey: ["users"],
     queryFn: () => getAllUsers(),
     refetchOnWindowFocus: false,
+    refetchOnMount: false
   });
   return (
     <div className="px-30 py-24">
@@ -30,7 +31,7 @@ const Users = () => {
       <hr className="my-4 text-gray-400" />
       {isLoading && <Spinner />}
       <div className="grid grid-cols-4 md:grid-cols-3 lg:grid-cols-4 gap-10">
-        {users && users.map((user) => <User user={user} key={user.id} />)}
+        {users && users.map((user) => <User user={user?? {}} key={user.id} />)}
       </div>
       <AddNewUser isOpen={isOpen} setIsOpen={setIsOpen} />
     </div>

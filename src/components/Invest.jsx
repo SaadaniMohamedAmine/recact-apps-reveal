@@ -3,18 +3,22 @@ import { useQuery } from "@tanstack/react-query";
 import User from "./User";
 import { getUSerById } from "../actions";
 import Spinner from "./Spinner";
+import { toast } from "react-toastify";
 
 const Invest = () => {
   const [id, setId] = useState(1);
   const [lastFetched, setLastFetched] = useState(null);
-  const {
-    data: user,
-    isLoading,
-    refetch,
-  } = useQuery({
-    queryKey: ["user"],
-    queryFn: () => getUSerById(id),
-    enabled: false,
+  const query = useQuery({
+    queryKey: ["user", id],
+    queryFn: async () => {
+      const data = await getUSerById(id);
+      if (!data || Object.keys(data).length === 0) {
+        toast.error(`No user found for ID ${id}`);
+      }
+      return data;
+    },
+    enabled: false, // manual fetching
+    retry: false,
   });
   const handleChangeInputId = (e) => setId(Number(e.target.value));
   const handleClick = async () => {
@@ -23,6 +27,9 @@ const Invest = () => {
       setLastFetched(id);
     }
   };
+
+  const { data: user, isLoading, refetch } = query;
+
   return (
     <div className="px-30 py-24">
       <h1 className="mt-10 text-gray-400 font-bold text-xl">Check User</h1>
@@ -55,7 +62,15 @@ const Invest = () => {
         </button>
       </div>
       {isLoading && <Spinner />}
-      <div className="mt-10">{user && <User user={user} />}</div>
+      <div className="mt-10">
+        {user && Object.keys(user).length > 0 ? (
+          <User user={user} />
+        ) : (
+          <h1 className="text-gray-400 font-bold text-xl my-6">
+            No User found for this id
+          </h1>
+        )}
+      </div>
     </div>
   );
 };

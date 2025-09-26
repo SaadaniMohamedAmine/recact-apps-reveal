@@ -9,6 +9,7 @@ const AddNewUser = ({ isOpen, setIsOpen }) => {
     username: "",
     email: "",
     id: uuidv4(),
+    country:"" 
   });
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -75,6 +76,20 @@ const AddNewUser = ({ isOpen, setIsOpen }) => {
               type="email"
               id="email"
               name="email"
+              value={formData.email}
+              onChange={handleChange}
+              required
+              className="w-full bg-gray-100 rounded border bg-opacity-40 border-gray-700 focus:bg-transparent focus:ring-2 focus:ring-indigo-900 focus:border-indigo-500 text-base outline-none text-black py-1 px-3 leading-8 transition-colors duration-200 ease-in-out"
+            />
+          </div>
+           <div>
+            <label htmlFor="country" className="block text-gray-300 text-sm mb-2">
+              Country
+            </label>
+            <input
+              type="text"
+              id="country"
+              name="country"
               value={formData.email}
               onChange={handleChange}
               required
