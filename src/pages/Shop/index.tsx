@@ -20,7 +20,6 @@ const index = ():JSX.Element => {
   return (
     <div className="px-20">
       <Main handleAddToBasket={handleAddToBasket} />
-      <ToastContainer />
     </div>
   );
 };
