@@ -1,16 +1,18 @@
-import React, { useContext } from "react";
+import React, { useContext, type JSX } from "react";
 import { ProdsContext } from "../../ProductsContext";
+import { Glass } from "../../data";
 
-const Main = ({ handleAddToBasket }) => {
-  const { glasses } = useContext(ProdsContext);
+type MainProps = {
+  handleAddToBasket: (item:Glass) => void;
+};
+
+const Main = ({ handleAddToBasket }: MainProps): JSX.Element => {
+  const { glasses } = useContext(ProdsContext)!;
   const newProds = [...glasses, ...glasses];
   return (
     <div className="mt-15 grid grid-cols-5 gap-5">
       {newProds.map((item) => (
-        <div
-          className="p-4 w-full border border-gray-200 rounded-md cursor-pointer group relative overflow-hidden"
-          bis_skin_checked="1"
-        >
+        <div className="p-4 w-full border border-gray-200 rounded-md cursor-pointer group relative overflow-hidden">
           <a className="block relative rounded bg-gray-100">
             <img
               alt="ecommerce"
@@ -20,10 +22,7 @@ const Main = ({ handleAddToBasket }) => {
           </a>
 
           {/* Card content */}
-          <div
-            className="mt-4 transition-all duration-500 ease-out transform group-hover:scale-95 group-hover:-translate-y-6"
-            bis_skin_checked="1"
-          >
+          <div className="mt-4 transition-all duration-500 ease-out transform group-hover:scale-95 group-hover:-translate-y-6">
             <h3 className="text-gray-500 text-xs tracking-widest title-font mb-1">
               {item.brand}
             </h3>

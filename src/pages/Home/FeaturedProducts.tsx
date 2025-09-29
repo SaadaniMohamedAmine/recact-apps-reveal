@@ -1,9 +1,9 @@
-import React, { useContext } from "react";
+import React, { useContext, type JSX } from "react";
 import { Link } from "react-router";
 import { ProdsContext } from "../../ProductsContext";
 
-const FeaturedProducts = () => {
-  const { glasses } = useContext(ProdsContext);
+const FeaturedProducts = ():JSX.Element => {
+  const { glasses } = useContext(ProdsContext)!;
   return (
     <div className="mt-16 px-10">
       <div className="flex justify-between items-center">
@@ -14,7 +14,7 @@ const FeaturedProducts = () => {
       </div>
       <div className="mt-20 grid grid-cols-4 gap-10">
         {glasses.map((item) => (
-          <div className=" p-4 w-full border border-gray-200 rounded-md" bis_skin_checked="1">
+          <div className=" p-4 w-full border border-gray-200 rounded-md">
             <a className="block relative rounded bg-gray-100">
               <img
                 alt="ecommerce"
@@ -22,7 +22,7 @@ const FeaturedProducts = () => {
                 src={item.image}
               />
             </a>
-            <div className="mt-4" bis_skin_checked="1">
+            <div className="mt-4">
               <h3 className="text-gray-500 text-xs tracking-widest title-font mb-1">
                 {item.brand}
               </h3>

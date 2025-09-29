@@ -1,9 +1,10 @@
-import { useContext } from "react";
+import { useContext, type JSX } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBagShopping } from "@fortawesome/free-solid-svg-icons";
 import { NavLink, Link } from "react-router";
 import { ProdsContext } from "../ProductsContext";
 import { useAuth } from "../AuthContext";
+import type { Glass } from "../data";
 
 const navItems = [
   {
@@ -24,17 +25,16 @@ const navItems = [
   },
 ];
 
-const Header = () => {
-  const { glasses, setOpenBasket } = useContext(ProdsContext);
-  const glassesInBasket = glasses.filter((item) => item.inBasket === true);
+const Header = (): JSX.Element => {
+  const { glasses, setOpenBasket } = useContext(ProdsContext)!;
+  const glassesInBasket = glasses.filter(
+    (item) => item.inBasket === true
+  );
   const handleOpenBasket = () => setOpenBasket(true);
   const { user, logout } = useAuth();
   return (
     <header className="text-gray-400 bg-gray-100 body-font px-10 py-2">
-      <div
-        className="container mx-auto flex flex-wrap  flex-col md:flex-row items-center justify-between"
-        bis_skin_checked="1"
-      >
+      <div className="container mx-auto flex flex-wrap  flex-col md:flex-row items-center justify-between">
         <div className="flex gap-6">
           <a className="flex title-font font-medium items-center text-white mb-4 md:mb-0">
             <img
@@ -81,7 +81,7 @@ const Header = () => {
             {user ? (
               <div className="flex items-center gap-3">
                 <img
-                  src={user.photoURL?? ""}
+                  src={user.photoURL ?? ""}
                   alt="user-image"
                   className="w-8 h-8 rounded-full"
                 />

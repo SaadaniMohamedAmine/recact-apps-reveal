@@ -1,4 +1,18 @@
-export const glassesData = [
+ export type Glass = {
+  id: number,
+    name: string,
+    brand: string,
+    price: number,
+    discount: number,
+    inStock: boolean,
+    rating: number,
+    image:string,
+    description: string,
+    inBasket:boolean,
+    quantity: number,
+}
+
+export const glassesData:Glass[] = [
   {
     id: 1,
     name: "Aviator Classic",

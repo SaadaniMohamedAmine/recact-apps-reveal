@@ -1,9 +1,7 @@
-import React from 'react'
+import React, { type JSX } from "react";
 
-const Featured = () => {
-  return (
-    <div>Featured</div>
-  )
-}
+const Featured = (): JSX.Element => {
+  return <div>Featured</div>;
+};
 
-export default Featured
+export default Featured;

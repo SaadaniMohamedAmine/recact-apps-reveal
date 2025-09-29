@@ -1,6 +1,6 @@
-import React from 'react'
+import React, {type JSX} from 'react'
 
-const Recommended = () => {
+const Recommended = ():JSX.Element => {
   return (
     <div>Recommended</div>
   )

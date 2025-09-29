@@ -1,10 +1,10 @@
-import React from "react";
+import React, { type JSX } from "react";
 import { useNavigate } from "react-router";
 import Hero from "../../components/Hero";
 import FeaturedProducts from "./FeaturedProducts";
 import RecommendedProducts from "./RecommendedProducts";
 
-const index = () => {
+const index = (): JSX.Element => {
   const navigate = useNavigate();
   const handleNavigateToShopPage = () => navigate("/shop");
   return (

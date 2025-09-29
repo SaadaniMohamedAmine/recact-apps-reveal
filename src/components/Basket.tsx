@@ -1,16 +1,17 @@
-import React, { useContext } from "react";
+import React, { useContext, type JSX } from "react";
 import { toast } from "react-toastify";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faX } from "@fortawesome/free-solid-svg-icons";
 import { ProdsContext } from "../ProductsContext";
+import { Glass } from "../data";
 
-const Basket = () => {
-  const { glasses, setOpenBasket, setGlasses } = useContext(ProdsContext);
+const Basket = ():JSX.Element => {
+  const { glasses, setOpenBasket, setGlasses } = useContext(ProdsContext)!;
   const glassesInBasket = glasses.filter((item) => item.inBasket === true);
   const handleCloseBasket = () => setOpenBasket(false);
 
   // Remove from Basket
-  const handleRemoveFromBasket = (item) => {
+  const handleRemoveFromBasket = (item:Glass):void => {
     setGlasses((prev) =>
       prev.map((prod) =>
         prod.id === item.id ? { ...prod, inBasket: false } : prod
@@ -26,7 +27,7 @@ const Basket = () => {
   );
 
   // Increment quantity
-  const handleIncrement = (id) => {
+  const handleIncrement = (id:number):void => {
     setGlasses((prev) =>
       prev.map((item) =>
         item.id === id ? { ...item, quantity: item.quantity + 1 } : item
@@ -35,7 +36,7 @@ const Basket = () => {
   };
 
   // Decrement quantity (cannot go below 0)
-  const handleDecrement = (id) => {
+  const handleDecrement = (id:number):void => {
     setGlasses((prev) =>
       prev.map((item) =>
         item.id === id
@@ -93,7 +94,7 @@ const Basket = () => {
                 </p>
                 <span className="text-xs font-bold">${item.price}.00</span>
                 <p className="flex flex-col justify-center items-center p-2 text-sm">
-                  <spa className="text-sm">Quantity</spa>
+                  <span className="text-sm">Quantity</span>
                   <span>{item.quantity}</span>
                 </p>
                 <button

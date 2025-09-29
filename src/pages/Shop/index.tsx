@@ -1,11 +1,12 @@
-import React, { useContext } from "react";
+import React, { useContext, type JSX  } from "react";
 import Main from "./Main";
 import { ToastContainer, toast } from "react-toastify";
 import { ProdsContext } from "../../ProductsContext";
+import { type Glass } from "../../data";
 
-const index = () => {
-  const { setGlasses } = useContext(ProdsContext);
-  const handleAddToBasket = (item) => {
+const index = ():JSX.Element => {
+  const { setGlasses } = useContext(ProdsContext)!;
+  const handleAddToBasket = (item: Glass) => {
     setGlasses((prev) =>
       prev.map((prod) =>
         prod.id === item.id

@@ -1,14 +1,34 @@
-import { createContext, useContext, useEffect, useState } from "react";
-import { onAuthStateChanged, signOut } from "firebase/auth";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type JSX,
+} from "react";
+import { onAuthStateChanged, signOut, type User } from "firebase/auth";
 import { auth } from "./firebase";
 
-const AuthContext = createContext();
+type ProviderProps = {
+  children: React.ReactNode;
+};
 
-export const useAuth = () => useContext(AuthContext);
+type AuthContextType = {
+  user: User | null;
+  logout: () => void;
+};
 
-export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
+const AuthContext = createContext<AuthContextType | null>(null);
+
+export const useAuth = () => {
+  const context = useContext(AuthContext);
+  if (!context)
+    throw new Error("The auth procedure must be wrapped in a provider ! ");
+  return context;
+};
+
+export const AuthProvider = ({ children }: ProviderProps): JSX.Element => {
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
 
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, (currentUser) => {
@@ -20,8 +40,12 @@ export const AuthProvider = ({ children }) => {
 
   const logout = () => signOut(auth);
 
-    if (loading) {
-    return <div className="flex justify-center items-center h-screen">Loading...</div>;
+  if (loading) {
+    return (
+      <div className="flex justify-center items-center h-screen">
+        Loading...
+      </div>
+    );
   }
 
   return (

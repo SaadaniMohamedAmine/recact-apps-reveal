@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, type JSX } from "react";
 import {
   createUserWithEmailAndPassword,
   GoogleAuthProvider,
@@ -16,65 +16,65 @@ import {
 import { Link, useNavigate } from "react-router";
 import { toast } from "react-toastify";
 
-const Register = () => {
+const Register = (): JSX.Element => {
   const navigate = useNavigate();
 
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState<string>("");
+  const [password, setPassword] = useState<string>("");
 
-  const handleChangeEmail = (e) => setEmail(e.target.value);
-  const handleChangePassword = (e) => setPassword(e.target.value);
+  const handleChangeEmail = (e: React.ChangeEvent<HTMLInputElement>) => setEmail(e.target.value);
+  const handleChangePassword = (e: React.ChangeEvent<HTMLInputElement>) => setPassword(e.target.value);
 
   // Email/Password register
-  const handleRegister = async (e) => {
+  const handleRegister = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     try {
       await createUserWithEmailAndPassword(auth, email, password);
       toast.success("Account created!");
       navigate("/");
-    } catch (error) {
+    } catch (error:any) {
       toast.error(error.message);
       console.error(error);
     }
   };
 
   // Google
-  const handleGoogleRegister = async (e) => {
+  const handleGoogleRegister = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     try {
       const provider = new GoogleAuthProvider();
       await signInWithPopup(auth, provider);
       toast.success("Logged in with Google!");
       navigate("/");
-    } catch (error) {
+    } catch (error:any) {
       toast.error(error.message);
       console.error(error);
     }
   };
 
   // GitHub
-  const handleGithubRegister = async (e) => {
+  const handleGithubRegister = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     try {
       const provider = new GithubAuthProvider();
       await signInWithPopup(auth, provider);
       toast.success("Logged in with GitHub!");
       navigate("/");
-    } catch (error) {
+    } catch (error:any) {
       toast.error(error.message);
       console.error(error);
     }
   };
 
   // Facebook
-  const handleFacebookRegister = async (e) => {
+  const handleFacebookRegister = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     try {
       const provider = new FacebookAuthProvider();
       await signInWithPopup(auth, provider);
       toast.success("Logged in with Facebook!");
       navigate("/");
-    } catch (error) {
+    } catch (error:any) {
       toast.error(error.message);
       console.error(error);
     }
@@ -109,6 +109,7 @@ const Register = () => {
                       {/* <!--Username input--> */}
                       <input
                         type="email"
+                        //@ts-ignore
                         label="email"
                         name="email"
                         value={email}
@@ -120,6 +121,7 @@ const Register = () => {
                       {/* <!--Password input--> */}
                       <input
                         type="password"
+                        //@ts-ignore
                         label="Password"
                         name="password"
                         value={password}
@@ -130,7 +132,7 @@ const Register = () => {
 
                       {/* <!--Submit button--> */}
                       <div className="mb-2 pb-1 pt-1 text-center">
-                        <span rippleColor="light" className="w-full">
+                        <span  className="w-full">
                           <button
                             className="cursor-pointer bg-gradient-to-r from-gray-800 via-gray-700 to-black mb-3 inline-block w-full rounded px-6 pb-2 pt-2.5 text-xs font-medium uppercase leading-normal text-white shadow-[0_4px_9px_-4px_rgba(0,0,0,0.2)] transition duration-150 ease-in-out hover:shadow-[0_8px_9px_-4px_rgba(0,0,0,0.1),0_4px_18px_0_rgba(0,0,0,0.2)] focus:shadow-[0_8px_9px_-4px_rgba(0,0,0,0.1),0_4px_18px_0_rgba(0,0,0,0.2)] focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(0,0,0,0.1),0_4px_18px_0_rgba(0,0,0,0.2)]"
                             type="button"

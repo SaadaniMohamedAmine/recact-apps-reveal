@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import React, { useContext, type JSX } from "react";
 import { Routes, Route } from "react-router";
 import { ToastContainer } from "react-toastify";
 import Home from "./pages/Home";
@@ -12,8 +12,8 @@ import Basket from "./components/Basket";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { ProdsContext } from "./ProductsContext";
 
-const App = () => {
-  const { openBasket } = useContext(ProdsContext);
+const App = ():JSX.Element => {
+  const { openBasket } = useContext(ProdsContext)!;
   return (
     <div className="relative">
       <Layout>
