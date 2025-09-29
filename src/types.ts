@@ -9,3 +9,12 @@ export type User = {
   website?: string;
   phone?: string;
 };
+
+export type Post = {
+  id: string;
+  userId: string;
+  title: string;
+  body: string;
+  createdAt?: string;
+  likes?: number;
+};

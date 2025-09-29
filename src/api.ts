@@ -1,5 +1,5 @@
 // Api files of endpoints and functions
-import { type User } from "./types";
+import { type User, type Post } from "./types";
 
 const baseUrl = "http://localhost:8000";
 
@@ -19,4 +19,13 @@ export const getUserByName = async (name: string): Promise<User> => {
   const data = await response.json();
   if (data.length === 0) throw new Error("User not found");
   return data[0]; // json-server returns an array for queries
+};
+
+// Get one Post based on the id of user
+export const getPostsByUserId = async (userId: string): Promise<Post[]> => {
+  const res = await fetch(
+    `${baseUrl}/posts?userId=${encodeURIComponent(userId)}`
+  );
+  if (!res.ok) throw new Error("Failed to fetch posts");
+  return res.json();
 };
