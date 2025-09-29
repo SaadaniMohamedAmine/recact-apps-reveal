@@ -1,4 +1,5 @@
 import React, { type JSX } from "react";
+import { useNavigate } from "react-router";
 import {
   FaUser,
   FaEnvelope,
@@ -14,13 +15,18 @@ type UserProps = {
 };
 
 const User = ({ user }: UserProps): JSX.Element => {
+  const navigate = useNavigate();
+  const handleNavigateToInvestPage = () => navigate(`/investigate/${user.id}`,{state: user});
   const initials = user.name
     .split(" ")
     .map((n) => n[0])
     .join("")
     .toUpperCase();
   return (
-    <div className="cursor-pointer bg-white rounded-2xl shadow-lg overflow-hidden w-full max-w-sm mx-auto transform hover:-translate-y-2 hover:shadow-2xl transition-all duration-300">
+    <div
+      className="cursor-pointer bg-white rounded-2xl shadow-lg overflow-hidden w-full max-w-sm mx-auto transform hover:-translate-y-2 hover:shadow-2xl transition-all duration-300"
+      onClick={handleNavigateToInvestPage}
+    >
       {/* Header with gradient & initials */}
       <div className="bg-gradient-to-r from-purple-500 to-indigo-600 h-20 flex items-center justify-center">
         <div className="bg-white rounded-full w-12 h-12 flex items-center justify-center text-md font-bold text-gray-800 shadow-md">
