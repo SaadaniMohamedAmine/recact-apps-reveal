@@ -1,4 +1,4 @@
-import React, { type JSX } from "react";
+import React, { useState, type JSX } from "react";
 import { useNavigate } from "react-router";
 import {
   FaUser,
@@ -11,6 +11,7 @@ import {
   FaEdit,
 } from "react-icons/fa";
 import type { User } from "../types";
+import Dialog from "./Dialog";
 
 type UserProps = {
   user: User;
@@ -20,6 +21,15 @@ const User = ({ user }: UserProps): JSX.Element => {
   const navigate = useNavigate();
   const handleNavigateToInvestPage = () =>
     navigate(`/investigate/${user.id}`, { state: user });
+
+  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const handleCloseDialog = () => setIsOpen(false);
+  const handleOpenDialog = () => setIsOpen(true);
+
+  const [openUpdateDialog, setOpenUpdateDialog] = useState<boolean>(false);
+  const handleOpenUpdateDialog = () => setOpenUpdateDialog(true);
+  const handleCloseUpdateDialog = () => setOpenUpdateDialog(false);
+
   const initials = user.name
     .split(" ")
     .map((n) => n[0])
@@ -90,18 +100,35 @@ const User = ({ user }: UserProps): JSX.Element => {
       </div>
       <div className="flex justify-end gap-3 py-2 px-5">
         <button
-          // onClick={() => handleDelete(user.id)}
+          onClick={handleOpenDialog}
           className="p-2 bg-red-500 text-white rounded-full hover:bg-red-600 cursor-pointer"
         >
           <FaTrashAlt />
         </button>
         <button
-          // onClick={() => handleUpdate(user.id)}
+          onClick={handleOpenUpdateDialog}
           className="p-2 bg-blue-500 text-white rounded-full hover:bg-blue-600 cursor-pointer"
         >
           <FaEdit />
         </button>
       </div>
+
+      {isOpen && (
+        <Dialog
+          title="Delete User"
+          type="delete"
+          isOpen={isOpen}
+          handleCloseDialog={handleCloseDialog}
+        />
+      )}
+      {openUpdateDialog && (
+        <Dialog
+          title="Update User"
+          type="update"
+          isOpen={openUpdateDialog}
+          handleCloseDialog={handleCloseUpdateDialog}
+        />
+      )}
     </div>
   );
 };
