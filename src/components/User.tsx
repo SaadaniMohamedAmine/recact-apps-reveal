@@ -39,37 +39,32 @@ const User = ({ user }: UserProps): JSX.Element => {
     .join("")
     .toUpperCase();
 
-
-const queryClient = useQueryClient();
-const deleteMutation = useMutation<
-  void,          // Return type of mutationFn (deleteUser returns nothing)
-  Error,         // Error type
-  string         // Variables type (id)
->({
-  mutationFn: (id: string) => deleteUser(id),
-  onSuccess: () => {
-    queryClient.invalidateQueries({ queryKey: ["users"] });
-    setIsOpen(false);
-    toast.success("The user has been deleted successfully!");
-    navigate("/users");
-  },
-  onError: (error: Error) => {
-    setIsOpen(false);
-    toast.error(`Failed to delete the user: ${error.message}`);
-  },
-});
-
-
-
-  const confirmUpdate = () => Function.prototype;
+  const queryClient = useQueryClient();
+  const deleteMutation = useMutation<
+    void, // Return type of mutationFn (deleteUser returns nothing)
+    Error, // Error type
+    string // Variables type (id)
+  >({
+    mutationFn: (id: string) => deleteUser(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["users"] });
+      setIsOpen(false);
+      toast.success("The user has been deleted successfully!");
+      navigate("/users");
+    },
+    onError: (error: Error) => {
+      setIsOpen(false);
+      toast.error(`Failed to delete the user: ${error.message}`);
+    },
+  });
 
   return (
-    <div
-      className="cursor-pointer bg-white rounded-2xl shadow-lg overflow-hidden w-full max-w-sm mx-auto transform hover:-translate-y-2 hover:shadow-2xl transition-all duration-300"
-      onClick={handleNavigateToInvestPage}
-    >
+    <div className="cursor-pointer bg-white rounded-2xl shadow-lg overflow-hidden w-full max-w-sm mx-auto transform hover:-translate-y-2 hover:shadow-2xl transition-all duration-300">
       {/* Header with gradient & initials */}
-      <div className="bg-gradient-to-r from-purple-500 to-indigo-600 h-20 flex items-center justify-center">
+      <div
+        className="bg-gradient-to-r from-purple-500 to-indigo-600 h-20 flex items-center justify-center"
+        onClick={handleNavigateToInvestPage}
+      >
         <div className="bg-white rounded-full w-12 h-12 flex items-center justify-center text-md font-bold text-gray-800 shadow-md">
           {initials}
         </div>
@@ -156,7 +151,7 @@ const deleteMutation = useMutation<
           type="update"
           isOpen={openUpdateDialog}
           handleCloseDialog={handleCloseUpdateDialog}
-          onConfirm={confirmUpdate}
+          user={user}
         />
       )}
     </div>

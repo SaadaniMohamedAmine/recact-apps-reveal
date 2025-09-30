@@ -39,3 +39,21 @@ export const deleteUser = async (id: string) => {
   const data = res.json()
   return data;
 };
+
+// Update the user 
+export const updateUser = async (user: User): Promise<User> => {
+  const response = await fetch(`${baseUrl}/users/${user.id}`, {
+    method: "PUT", // or PATCH if partial update
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(user),
+  });
+
+  if (!response.ok) {
+    throw new Error("Failed to update user");
+  }
+
+  const updatedUser: User = await response.json();
+  return updatedUser;
+};
