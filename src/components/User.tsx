@@ -7,6 +7,8 @@ import {
   FaGlobe,
   FaPhone,
   FaBriefcase,
+  FaTrashAlt,
+  FaEdit,
 } from "react-icons/fa";
 import type { User } from "../types";
 
@@ -16,7 +18,8 @@ type UserProps = {
 
 const User = ({ user }: UserProps): JSX.Element => {
   const navigate = useNavigate();
-  const handleNavigateToInvestPage = () => navigate(`/investigate/${user.id}`,{state: user});
+  const handleNavigateToInvestPage = () =>
+    navigate(`/investigate/${user.id}`, { state: user });
   const initials = user.name
     .split(" ")
     .map((n) => n[0])
@@ -84,6 +87,20 @@ const User = ({ user }: UserProps): JSX.Element => {
             <span>{user.phone}</span>
           </div>
         )}
+      </div>
+      <div className="flex justify-end gap-3 py-2 px-5">
+        <button
+          // onClick={() => handleDelete(user.id)}
+          className="p-2 bg-red-500 text-white rounded-full hover:bg-red-600 cursor-pointer"
+        >
+          <FaTrashAlt />
+        </button>
+        <button
+          // onClick={() => handleUpdate(user.id)}
+          className="p-2 bg-blue-500 text-white rounded-full hover:bg-blue-600 cursor-pointer"
+        >
+          <FaEdit />
+        </button>
       </div>
     </div>
   );
