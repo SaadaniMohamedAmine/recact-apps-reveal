@@ -30,7 +30,7 @@ const Header = (): JSX.Element => {
         <nav className="md:ml-auto md:mr-auto flex flex-wrap items-center text-base justify-center">
           <Link to="/" className="mr-5 hover:text-white">Home</Link>
           <Link to="/users" className="mr-5 hover:text-white">Users</Link>
-          <Link to="/investigate" className="mr-5 hover:text-white">Investigate</Link>
+          <a className="mr-5 hover:text-white">Link</a>
           <a className="mr-5 hover:text-white">Fourth Link</a>
         </nav>
         <button className="inline-flex items-center bg-gray-800 border-0 py-1 px-3 focus:outline-none hover:bg-gray-700 rounded text-base mt-4 md:mt-0">

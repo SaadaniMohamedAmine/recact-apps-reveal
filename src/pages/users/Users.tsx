@@ -40,7 +40,7 @@ const Users = (): JSX.Element => {
         <Input value={searchName} onChange={handleSearchName} />
       </div>
       {filteredUsers && filteredUsers.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 px-20">
           {filteredUsers.map((user) => (
             <User key={user.id} user={user} />
           ))}
