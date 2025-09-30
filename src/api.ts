@@ -30,17 +30,17 @@ export const getPostsByUserId = async (userId: string): Promise<Post[]> => {
   return res.json();
 };
 
-// Delete the user 
+// Delete the user
 export const deleteUser = async (id: string) => {
   const res = await fetch(`${baseUrl}/users/${id}`, {
     method: "DELETE",
   });
   if (!res.ok) throw new Error("Failed to delete user");
-  const data = res.json()
+  const data = res.json();
   return data;
 };
 
-// Update the user 
+// Update the user
 export const updateUser = async (user: User): Promise<User> => {
   const response = await fetch(`${baseUrl}/users/${user.id}`, {
     method: "PUT", // or PATCH if partial update
@@ -56,4 +56,14 @@ export const updateUser = async (user: User): Promise<User> => {
 
   const updatedUser: User = await response.json();
   return updatedUser;
+};
+
+//Get users per page
+export const getUsersPage = async ({
+  page = 1,
+  limit = 3,
+}): Promise<User[]> => {
+  const res = await fetch(`/api/users?page=${page}&limit=${limit}`);
+  if (!res.ok) throw new Error("Failed to fetch users");
+  return res.json();
 };
