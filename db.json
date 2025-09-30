@@ -53,32 +53,6 @@
       "age": 31
     },
     {
-      "id": "5c9e3d5c-1f3b-4b8a-9a47-8e3a2d1c9f4b",
-      "name": "Emma Brown",
-      "username": "emmab",
-      "email": "emma.brown@example.com",
-      "country": "Canada",
-      "city": "Toronto",
-      "profession": "Marketing Specialist",
-      "website": "https://emmabrown.ca",
-      "phone": "+1-416-555-0133",
-      "company": "MarketPro",
-      "age": 28
-    },
-    {
-      "id": "6f3b2d1c-8e3a-4b8a-9a47-1f3b5c9e4c5f",
-      "name": "Noah Davis",
-      "username": "noahd",
-      "email": "noah.davis@example.com",
-      "country": "USA",
-      "city": "San Francisco",
-      "profession": "Frontend Developer",
-      "website": "https://noahdavis.dev",
-      "phone": "+1-415-555-0178",
-      "company": "WebWorks",
-      "age": 26
-    },
-    {
       "id": "7a2d1b8e-3d5c-4b8a-1f3b-9a47-8e3a2d1c9f4b",
       "name": "Fatima Noor",
       "username": "fatimanoor",
@@ -116,19 +90,6 @@
       "phone": "+39-06-555-0147",
       "company": "CreativeWorks",
       "age": 25
-    },
-    {
-      "id": "1b8e4c5f-7a2d-3d5c-9a47-8e3a2d1c9f4b",
-      "name": "Ethan Lee",
-      "username": "ethanl",
-      "email": "ethan.lee@example.com",
-      "country": "USA",
-      "city": "Chicago",
-      "profession": "QA Engineer",
-      "website": "https://ethanlee.dev",
-      "phone": "+1-312-555-0167",
-      "company": "QualityFirst",
-      "age": 29
     }
   ],
   "posts": [
@@ -294,7 +255,7 @@
     },
     {
       "id": "p1-5c9e3d5c-1f3b-4b8a-0001",
-      "userId": "5c9e3d5c-1f3b-4b8a-9a47-8e3a2d1c9f4b",
+      "userId": null,
       "title": "Marketing 101",
       "body": "Learn the basics of marketing to grow your brand effectively.",
       "createdAt": "2025-05-08T10:00:00Z",
@@ -302,7 +263,7 @@
     },
     {
       "id": "p2-5c9e3d5c-1f3b-4b8a-0002",
-      "userId": "5c9e3d5c-1f3b-4b8a-9a47-8e3a2d1c9f4b",
+      "userId": null,
       "title": "Social Media Strategies",
       "body": "Best practices for engaging your audience on social media platforms.",
       "createdAt": "2025-06-01T11:30:00Z",
@@ -310,7 +271,7 @@
     },
     {
       "id": "p3-5c9e3d5c-1f3b-4b8a-0003",
-      "userId": "5c9e3d5c-1f3b-4b8a-9a47-8e3a2d1c9f4b",
+      "userId": null,
       "title": "Email Campaign Tips",
       "body": "How to write email campaigns that convert.",
       "createdAt": "2025-04-18T09:20:00Z",
@@ -318,7 +279,7 @@
     },
     {
       "id": "p4-5c9e3d5c-1f3b-4b8a-0004",
-      "userId": "5c9e3d5c-1f3b-4b8a-9a47-8e3a2d1c9f4b",
+      "userId": null,
       "title": "SEO Basics",
       "body": "Improve your website ranking with basic SEO strategies.",
       "createdAt": "2025-03-25T14:45:00Z",
@@ -326,7 +287,7 @@
     },
     {
       "id": "p5-5c9e3d5c-1f3b-4b8a-0005",
-      "userId": "5c9e3d5c-1f3b-4b8a-9a47-8e3a2d1c9f4b",
+      "userId": null,
       "title": "Content Marketing Tips",
       "body": "How to create content that engages and converts.",
       "createdAt": "2025-07-02T12:10:00Z",
@@ -494,7 +455,7 @@
     },
     {
       "id": "p1-1b8e4c5f-7a2d-3d5c-0001",
-      "userId": "1b8e4c5f-7a2d-3d5c-9a47-8e3a2d1c9f4b",
+      "userId": null,
       "title": "QA Testing Basics",
       "body": "Learn the fundamentals of QA testing to improve software quality.",
       "createdAt": "2025-05-14T10:30:00Z",
@@ -502,7 +463,7 @@
     },
     {
       "id": "p2-1b8e4c5f-7a2d-3d5c-0002",
-      "userId": "1b8e4c5f-7a2d-3d5c-9a47-8e3a2d1c9f4b",
+      "userId": null,
       "title": "Automated Testing Tools",
       "body": "An overview of popular automated testing tools and frameworks.",
       "createdAt": "2025-06-10T11:50:00Z",
@@ -510,7 +471,7 @@
     },
     {
       "id": "p3-1b8e4c5f-7a2d-3d5c-0003",
-      "userId": "1b8e4c5f-7a2d-3d5c-9a47-8e3a2d1c9f4b",
+      "userId": null,
       "title": "Writing Test Cases",
       "body": "How to write effective test cases for software applications.",
       "createdAt": "2025-04-22T12:15:00Z",
@@ -518,7 +479,7 @@
     },
     {
       "id": "p4-1b8e4c5f-7a2d-3d5c-0004",
-      "userId": "1b8e4c5f-7a2d-3d5c-9a47-8e3a2d1c9f4b",
+      "userId": null,
       "title": "Bug Tracking Tips",
       "body": "Best practices to track and resolve bugs efficiently.",
       "createdAt": "2025-03-28T14:40:00Z",
@@ -526,7 +487,7 @@
     },
     {
       "id": "p5-1b8e4c5f-7a2d-3d5c-0005",
-      "userId": "1b8e4c5f-7a2d-3d5c-9a47-8e3a2d1c9f4b",
+      "userId": null,
       "title": "QA Career Growth",
       "body": "Tips to advance your career in quality assurance and testing.",
       "createdAt": "2025-07-02T10:20:00Z",

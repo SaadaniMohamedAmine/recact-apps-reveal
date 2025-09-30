@@ -1,5 +1,6 @@
 import React, { useState, type JSX } from "react";
 import { useNavigate } from "react-router";
+import { toast } from "react-toastify";
 import {
   FaUser,
   FaEnvelope,
@@ -10,8 +11,10 @@ import {
   FaTrashAlt,
   FaEdit,
 } from "react-icons/fa";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { User } from "../types";
 import Dialog from "./Dialog";
+import { deleteUser } from "../api";
 
 type UserProps = {
   user: User;
@@ -35,6 +38,31 @@ const User = ({ user }: UserProps): JSX.Element => {
     .map((n) => n[0])
     .join("")
     .toUpperCase();
+
+
+const queryClient = useQueryClient();
+const deleteMutation = useMutation<
+  void,          // Return type of mutationFn (deleteUser returns nothing)
+  Error,         // Error type
+  string         // Variables type (id)
+>({
+  mutationFn: (id: string) => deleteUser(id),
+  onSuccess: () => {
+    queryClient.invalidateQueries({ queryKey: ["users"] });
+    setIsOpen(false);
+    toast.success("The user has been deleted successfully!");
+    navigate("/users");
+  },
+  onError: (error: Error) => {
+    setIsOpen(false);
+    toast.error(`Failed to delete the user: ${error.message}`);
+  },
+});
+
+
+
+  const confirmUpdate = () => Function.prototype;
+
   return (
     <div
       className="cursor-pointer bg-white rounded-2xl shadow-lg overflow-hidden w-full max-w-sm mx-auto transform hover:-translate-y-2 hover:shadow-2xl transition-all duration-300"
@@ -119,6 +147,7 @@ const User = ({ user }: UserProps): JSX.Element => {
           type="delete"
           isOpen={isOpen}
           handleCloseDialog={handleCloseDialog}
+          onConfirm={() => deleteMutation.mutate(user.id)}
         />
       )}
       {openUpdateDialog && (
@@ -127,6 +156,7 @@ const User = ({ user }: UserProps): JSX.Element => {
           type="update"
           isOpen={openUpdateDialog}
           handleCloseDialog={handleCloseUpdateDialog}
+          onConfirm={confirmUpdate}
         />
       )}
     </div>

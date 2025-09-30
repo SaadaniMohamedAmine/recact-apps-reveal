@@ -29,3 +29,13 @@ export const getPostsByUserId = async (userId: string): Promise<Post[]> => {
   if (!res.ok) throw new Error("Failed to fetch posts");
   return res.json();
 };
+
+// Delete the user 
+export const deleteUser = async (id: string) => {
+  const res = await fetch(`${baseUrl}/users/${id}`, {
+    method: "DELETE",
+  });
+  if (!res.ok) throw new Error("Failed to delete user");
+  const data = res.json()
+  return data;
+};

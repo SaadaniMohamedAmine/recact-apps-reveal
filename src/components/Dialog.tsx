@@ -11,17 +11,20 @@ type DialogProps = {
   title: string;
   handleCloseDialog: () => void;
   type: string;
+  onConfirm?: () => void |undefined;
 };
 
 const DeleteUser = ({
   handleCloseDialog,
+  onConfirm,
 }: {
   handleCloseDialog: () => void;
-}) => {
+  onConfirm: () => void;
+}): JSX.Element => {
   return (
     <>
       <Description>
-        This action will permanently remove the user from the system.
+        This action will permanently remove the user from the users list.
       </Description>
       <p className="text-gray-600">
         Are you sure you want to delete this user? This action cannot be undone.
@@ -29,11 +32,12 @@ const DeleteUser = ({
       <div className="flex gap-4 mt-6 justify-end">
         <button
           onClick={handleCloseDialog}
-          className="px-4 py-2 rounded-md border border-gray-300 text-gray-700 hover:bg-gray-100"
+          className=" cursor-pointer px-4 py-2 rounded-md border border-gray-300 text-gray-700 hover:bg-gray-100"
         >
           Cancel
         </button>
-        <button className="px-4 py-2 rounded-md bg-red-600 text-white hover:bg-red-700">
+        <button className="cursor-pointer px-4 py-2 rounded-md bg-red-600 text-white hover:bg-red-700"
+        onClick={onConfirm}>
           Delete
         </button>
       </div>
@@ -46,7 +50,7 @@ const UpdateUser = ({
   handleCloseDialog,
 }: {
   handleCloseDialog: () => void;
-}) => {
+}): JSX.Element => {
   return (
     <>
       <Description>Update user details below:</Description>
@@ -86,6 +90,7 @@ const Dialog = ({
   handleCloseDialog,
   title,
   type,
+  onConfirm,
 }: DialogProps): JSX.Element => {
   return (
     <HDialog
@@ -104,7 +109,10 @@ const Dialog = ({
           </DialogTitle>
           {/* Conditional Rendering */}
           {type === "delete" ? (
-            <DeleteUser handleCloseDialog={handleCloseDialog} />
+            <DeleteUser
+              handleCloseDialog={handleCloseDialog}
+              onConfirm={onConfirm}
+            />
           ) : (
             <UpdateUser handleCloseDialog={handleCloseDialog} />
           )}
