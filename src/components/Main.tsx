@@ -6,7 +6,10 @@ import { socialStats, overviewStats } from "../data";
 
 const Main = () => {
   return (
-    <section className="text-gray-400 bg-gray-900 body-font min-h-[90svh] dark:bg-gray-950 dark:text-gray-300">
+    <section
+      className="text-gray-400 bg-gray-900 body-font min-h-[90svh] dark:bg-gray-950 dark:text-gray-300"
+      data-testid="main-section"
+    >
       <div className="container mx-auto flex px-5 py-24 items-center justify-center flex-col">
         <div className="text-center lg:w-2/3 w-full">
           <Preface

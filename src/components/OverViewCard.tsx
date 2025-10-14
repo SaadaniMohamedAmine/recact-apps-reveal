@@ -13,7 +13,7 @@ type OverviewTypeProps = {
 const OverViewCard = ({ over }: OverviewTypeProps): JSX.Element => {
   const { growth, icon } = over;
   return (
-    <div className="p-4">
+    <div className="p-4" data-testid="overview-card-container">
       <div className="border border-gray-700 border-opacity-75 p-6 rounded-lg bg-gray-800 dark:bg-gray-900 transition">
         <div className="w-10 h-10 inline-flex items-center justify-center rounded-full bg-gray-700 dark:bg-gray-800 text-indigo-400 mb-4">
           <img src={icon} alt="" className="w-5" data-testid="over-image" />
