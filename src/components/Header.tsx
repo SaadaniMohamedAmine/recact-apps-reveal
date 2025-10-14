@@ -21,13 +21,13 @@ const Header = ({ darkMode, setDarkMode }: HeaderProps): JSX.Element => {
   return (
     <header className="text-gray-400 bg-gray-900 body-font shadow-lg dark:bg-gray-800 dark:text-gray-200">
       <div className="container mx-auto flex flex-wrap p-2 flex-col md:flex-row items-center justify-between">
-        <a className="flex title-font font-medium items-center text-white md:mb-0 ">
+        <button className="flex title-font font-medium items-center text-white md:mb-0 ">
           <img
             src="https://api-ninjas-data.s3.us-west-2.amazonaws.com/logos/l191c951ef407c5d4da9c23696fbe3bcdc426bbee.png"
             alt="logo"
             className="w-40"
           />
-        </a>
+        </button>
         <nav className="md:ml-auto md:mr-auto flex flex-wrap items-center text-base justify-center">
           <a className="mr-5 hover:text-white">First Link</a>
           <a className="mr-5 hover:text-white">Second Link</a>
@@ -35,6 +35,7 @@ const Header = ({ darkMode, setDarkMode }: HeaderProps): JSX.Element => {
           <a className="mr-5 hover:text-white">Fourth Link</a>
         </nav>
         <Switch
+          type="button"
           checked={darkMode}
           onChange={handleOnSwitch}
           className="cursor-pointer mx-5 group inline-flex h-6 w-11 items-center rounded-full bg-gray-200 transition data-checked:bg-indigo-500 data-checked:text-white"
@@ -45,7 +46,7 @@ const Header = ({ darkMode, setDarkMode }: HeaderProps): JSX.Element => {
             }`}
           />
         </Switch>
-        <button className="inline-flex items-center bg-gray-800 border-0 rounded-full focus:outline-none hover:bg-gray-700 text-base mt-4 md:mt-0">
+        <button className="inline-flex items-center bg-gray-800 border-0 rounded-full focus:outline-none hover:bg-gray-700 text-base mt-4 md:mt-0" type="button">
           <img
             src="https://randomuser.me/api/portraits/med/women/2.jpg"
             alt="user"
