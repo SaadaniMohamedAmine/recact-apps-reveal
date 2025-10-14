@@ -1,9 +1,13 @@
-import React, { useEffect } from "react";
+import React, { useEffect, type JSX } from "react";
 import { Switch } from "@headlessui/react";
 
-const Header = ({darkMode, setDarkMode}) => {
- 
-  const handleOnSwitch = (checked) => {
+type HeaderProps = {
+  darkMode: boolean;
+  setDarkMode: React.Dispatch<React.SetStateAction<boolean>>;
+};
+
+const Header = ({ darkMode, setDarkMode }: HeaderProps): JSX.Element => {
+  const handleOnSwitch = (checked: boolean) => {
     setDarkMode(checked);
     console.log("dark mode is enabled : ", checked);
   };
@@ -16,10 +20,7 @@ const Header = ({darkMode, setDarkMode}) => {
   }, [darkMode]);
   return (
     <header className="text-gray-400 bg-gray-900 body-font shadow-lg dark:bg-gray-800 dark:text-gray-200">
-      <div
-        className="container mx-auto flex flex-wrap p-2 flex-col md:flex-row items-center justify-between"
-        bis_skin_checked="1"
-      >
+      <div className="container mx-auto flex flex-wrap p-2 flex-col md:flex-row items-center justify-between">
         <a className="flex title-font font-medium items-center text-white md:mb-0 ">
           <img
             src="https://api-ninjas-data.s3.us-west-2.amazonaws.com/logos/l191c951ef407c5d4da9c23696fbe3bcdc426bbee.png"
