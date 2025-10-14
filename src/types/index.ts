@@ -19,3 +19,14 @@ export type WeatherTypeProps = {
   weatherData: WeatherDataType;
   handleResetForm: () => void;
 };
+
+export type EntryDataType = {
+  city: string;
+  country: string;
+};
+
+export type FormIntProps = {
+  handleData: (e: React.FormEvent<HTMLFormElement>) => void;
+  entryData: EntryDataType;
+  handleChangeEntry: (e: React.ChangeEvent<HTMLInputElement>) => void;
+};
