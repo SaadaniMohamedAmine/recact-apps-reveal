@@ -1,0 +1,154 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`UTs for the MediaCard component > render the Media card to match snapshot  1`] = `
+<div>
+  <div
+    class="p-4"
+    data-testid="media-card-container"
+  >
+    <div
+      class="border border-gray-700 border-opacity-75 p-6 rounded-lg bg-gray-800 dark:bg-gray-900 transition"
+    >
+      <div
+        class="w-10 h-10 inline-flex items-center justify-center rounded-full bg-gray-700 dark:bg-gray-800 text-indigo-400 mb-4"
+      >
+        <img
+          alt="Instagram"
+          class="w-5"
+          data-testid="media-card-image"
+          src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png"
+        />
+      </div>
+      <h2
+        class="text-lg text-white dark:text-gray-100 font-medium title-font mb-2"
+        data-testid="media-card-followers"
+      >
+        4550
+      </h2>
+      <p
+        class="text-base flex justify-center items-center gap-1/2 flex-col"
+      >
+        <svg
+          data-testid="media-card-svg-followers-positive"
+          fill="green"
+          height="20"
+          viewBox="0 0 24 24"
+          width="20"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M12 2L5 9h4v7h6V9h4l-7-7z"
+          />
+        </svg>
+        <span
+          data-testid="media-card-today-followers"
+        >
+          30
+        </span>
+      </p>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`UTs for the MediaCard component > render the Media card to match snapshot with negative today followers value  1`] = `
+<div>
+  <div
+    class="p-4"
+    data-testid="media-card-container"
+  >
+    <div
+      class="border border-gray-700 border-opacity-75 p-6 rounded-lg bg-gray-800 dark:bg-gray-900 transition"
+    >
+      <div
+        class="w-10 h-10 inline-flex items-center justify-center rounded-full bg-gray-700 dark:bg-gray-800 text-indigo-400 mb-4"
+      >
+        <img
+          alt="Instagram"
+          class="w-5"
+          data-testid="media-card-image"
+          src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png"
+        />
+      </div>
+      <h2
+        class="text-lg text-white dark:text-gray-100 font-medium title-font mb-2"
+        data-testid="media-card-followers"
+      >
+        4550
+      </h2>
+      <p
+        class="text-base flex justify-center items-center gap-1/2 flex-col"
+      >
+        <svg
+          data-testid="media-card-svg-followers-negative"
+          fill="red"
+          height="16"
+          viewBox="0 0 24 24"
+          width="16"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M12 22l7-7h-4V8h-6v7H5l7 7z"
+          />
+        </svg>
+        <span
+          data-testid="media-card-today-followers"
+        >
+          -10
+        </span>
+      </p>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`UTs for the MediaCard component > render the Media card to match snapshot with positive today followers value  1`] = `
+<div>
+  <div
+    class="p-4"
+    data-testid="media-card-container"
+  >
+    <div
+      class="border border-gray-700 border-opacity-75 p-6 rounded-lg bg-gray-800 dark:bg-gray-900 transition"
+    >
+      <div
+        class="w-10 h-10 inline-flex items-center justify-center rounded-full bg-gray-700 dark:bg-gray-800 text-indigo-400 mb-4"
+      >
+        <img
+          alt="Instagram"
+          class="w-5"
+          data-testid="media-card-image"
+          src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png"
+        />
+      </div>
+      <h2
+        class="text-lg text-white dark:text-gray-100 font-medium title-font mb-2"
+        data-testid="media-card-followers"
+      >
+        4550
+      </h2>
+      <p
+        class="text-base flex justify-center items-center gap-1/2 flex-col"
+      >
+        <svg
+          data-testid="media-card-svg-followers-positive"
+          fill="green"
+          height="20"
+          viewBox="0 0 24 24"
+          width="20"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M12 2L5 9h4v7h6V9h4l-7-7z"
+          />
+        </svg>
+        <span
+          data-testid="media-card-today-followers"
+        >
+          30
+        </span>
+      </p>
+    </div>
+  </div>
+</div>
+`;
