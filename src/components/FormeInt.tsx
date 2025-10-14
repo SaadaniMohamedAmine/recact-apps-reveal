@@ -53,7 +53,7 @@ const FormeInt = ({
             type="submit"
             className="text-white cursor-pointer  bg-indigo-500 border-0 py-2 px-6 focus:outline-none hover:bg-indigo-600 rounded text-lg w-full"
           >
-            Get <FontAwesomeIcon icon={faCloudSun} />
+            Get <FontAwesomeIcon icon={faCloudSun} data-testid="icon" />
           </button>
         </div>
       </form>
