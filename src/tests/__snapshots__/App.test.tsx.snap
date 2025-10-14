@@ -1,0 +1,459 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`App component tests > matches snapshot 1`] = `
+<DocumentFragment>
+  <header
+    class="text-gray-400 bg-gray-900 body-font shadow-lg dark:bg-gray-800 dark:text-gray-200"
+  >
+    <div
+      class="container mx-auto flex flex-wrap p-2 flex-col md:flex-row items-center justify-between"
+    >
+      <button
+        class="flex title-font font-medium items-center text-white md:mb-0 "
+      >
+        <img
+          alt="logo"
+          class="w-40"
+          src="https://api-ninjas-data.s3.us-west-2.amazonaws.com/logos/l191c951ef407c5d4da9c23696fbe3bcdc426bbee.png"
+        />
+      </button>
+      <nav
+        class="md:ml-auto md:mr-auto flex flex-wrap items-center text-base justify-center"
+      >
+        <a
+          class="mr-5 hover:text-white"
+        >
+          First Link
+        </a>
+        <a
+          class="mr-5 hover:text-white"
+        >
+          Second Link
+        </a>
+        <a
+          class="mr-5 hover:text-white"
+        >
+          Third Link
+        </a>
+        <a
+          class="mr-5 hover:text-white"
+        >
+          Fourth Link
+        </a>
+      </nav>
+      <button
+        aria-checked="false"
+        class="cursor-pointer mx-5 group inline-flex h-6 w-11 items-center rounded-full bg-gray-200 transition data-checked:bg-indigo-500 data-checked:text-white"
+        data-headlessui-state=""
+        id="headlessui-switch-«r3»"
+        role="switch"
+        tabindex="0"
+        type="button"
+      >
+        <span
+          class="size-4 translate-x-1 rounded-full bg-indigo-700 transition group-data-checked:translate-x-6 "
+        />
+      </button>
+      <button
+        class="inline-flex items-center bg-gray-800 border-0 rounded-full focus:outline-none hover:bg-gray-700 text-base mt-4 md:mt-0"
+        type="button"
+      >
+        <img
+          alt="user"
+          class="rounded-full w-12"
+          src="https://randomuser.me/api/portraits/med/women/2.jpg"
+        />
+      </button>
+    </div>
+  </header>
+  <section
+    class="text-gray-400 bg-gray-900 body-font min-h-[90svh] dark:bg-gray-950 dark:text-gray-300"
+    data-testid="main-section"
+  >
+    <div
+      class="container mx-auto flex px-5 py-24 items-center justify-center flex-col"
+    >
+      <div
+        class="text-center lg:w-2/3 w-full"
+      >
+        <h1
+          class="title-font sm:text-4xl text-3xl mb-4 font-medium text-white dark:text-gray-100"
+          data-testid="preface-title"
+        >
+          Social Media Dashboard
+        </h1>
+        <p
+          class="my-5"
+          data-testid="preface-sub-title"
+        >
+          Total followers, 22400
+        </p>
+        <hr
+          class="text-gray-700 mb-5 dark:text-gray-600"
+        />
+        <div
+          class="grid grid-cols-4 gap-3 flex-wrap"
+        >
+          <div
+            class="p-4"
+            data-testid="media-card-container"
+          >
+            <div
+              class="border border-gray-700 border-opacity-75 p-6 rounded-lg bg-gray-800 dark:bg-gray-900 transition"
+            >
+              <div
+                class="w-10 h-10 inline-flex items-center justify-center rounded-full bg-gray-700 dark:bg-gray-800 text-indigo-400 mb-4"
+              >
+                <img
+                  alt="Instagram"
+                  class="w-5"
+                  data-testid="media-card-image"
+                  src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png"
+                />
+              </div>
+              <h2
+                class="text-lg text-white dark:text-gray-100 font-medium title-font mb-2"
+                data-testid="media-card-followers"
+              >
+                4550
+              </h2>
+              <p
+                class="text-base flex justify-center items-center gap-1/2 flex-col"
+              >
+                <svg
+                  data-testid="media-card-svg-followers-positive"
+                  fill="green"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  width="20"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M12 2L5 9h4v7h6V9h4l-7-7z"
+                  />
+                </svg>
+                <span
+                  data-testid="media-card-today-followers"
+                >
+                  30
+                </span>
+              </p>
+            </div>
+          </div>
+          <div
+            class="p-4"
+            data-testid="media-card-container"
+          >
+            <div
+              class="border border-gray-700 border-opacity-75 p-6 rounded-lg bg-gray-800 dark:bg-gray-900 transition"
+            >
+              <div
+                class="w-10 h-10 inline-flex items-center justify-center rounded-full bg-gray-700 dark:bg-gray-800 text-indigo-400 mb-4"
+              >
+                <img
+                  alt="Facebook"
+                  class="w-5"
+                  data-testid="media-card-image"
+                  src="https://cdn-icons-png.flaticon.com/512/733/733547.png"
+                />
+              </div>
+              <h2
+                class="text-lg text-white dark:text-gray-100 font-medium title-font mb-2"
+                data-testid="media-card-followers"
+              >
+                10230
+              </h2>
+              <p
+                class="text-base flex justify-center items-center gap-1/2 flex-col"
+              >
+                <svg
+                  data-testid="media-card-svg-followers-negative"
+                  fill="red"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M12 22l7-7h-4V8h-6v7H5l7 7z"
+                  />
+                </svg>
+                <span
+                  data-testid="media-card-today-followers"
+                >
+                  -50
+                </span>
+              </p>
+            </div>
+          </div>
+          <div
+            class="p-4"
+            data-testid="media-card-container"
+          >
+            <div
+              class="border border-gray-700 border-opacity-75 p-6 rounded-lg bg-gray-800 dark:bg-gray-900 transition"
+            >
+              <div
+                class="w-10 h-10 inline-flex items-center justify-center rounded-full bg-gray-700 dark:bg-gray-800 text-indigo-400 mb-4"
+              >
+                <img
+                  alt="Twitter"
+                  class="w-5"
+                  data-testid="media-card-image"
+                  src="https://cdn-icons-png.flaticon.com/512/733/733579.png"
+                />
+              </div>
+              <h2
+                class="text-lg text-white dark:text-gray-100 font-medium title-font mb-2"
+                data-testid="media-card-followers"
+              >
+                8730
+              </h2>
+              <p
+                class="text-base flex justify-center items-center gap-1/2 flex-col"
+              >
+                <svg
+                  data-testid="media-card-svg-followers-positive"
+                  fill="green"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  width="20"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M12 2L5 9h4v7h6V9h4l-7-7z"
+                  />
+                </svg>
+                <span
+                  data-testid="media-card-today-followers"
+                >
+                  20
+                </span>
+              </p>
+            </div>
+          </div>
+          <div
+            class="p-4"
+            data-testid="media-card-container"
+          >
+            <div
+              class="border border-gray-700 border-opacity-75 p-6 rounded-lg bg-gray-800 dark:bg-gray-900 transition"
+            >
+              <div
+                class="w-10 h-10 inline-flex items-center justify-center rounded-full bg-gray-700 dark:bg-gray-800 text-indigo-400 mb-4"
+              >
+                <img
+                  alt="YouTube"
+                  class="w-5"
+                  data-testid="media-card-image"
+                  src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png"
+                />
+              </div>
+              <h2
+                class="text-lg text-white dark:text-gray-100 font-medium title-font mb-2"
+                data-testid="media-card-followers"
+              >
+                12500
+              </h2>
+              <p
+                class="text-base flex justify-center items-center gap-1/2 flex-col"
+              >
+                <svg
+                  data-testid="media-card-svg-followers-positive"
+                  fill="green"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  width="20"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M12 2L5 9h4v7h6V9h4l-7-7z"
+                  />
+                </svg>
+                <span
+                  data-testid="media-card-today-followers"
+                >
+                  100
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+        <div
+          class="my-5 text-xl font-bold"
+        >
+          <h1
+            class="text-left dark:text-gray-200"
+          >
+            Overview Today
+          </h1>
+          <div
+            class="grid grid-cols-4 gap-3 flex-wrap"
+          >
+            <div
+              class="p-4"
+              data-testid="overview-card-container"
+            >
+              <div
+                class="border border-gray-700 border-opacity-75 p-6 rounded-lg bg-gray-800 dark:bg-gray-900 transition"
+              >
+                <div
+                  class="w-10 h-10 inline-flex items-center justify-center rounded-full bg-gray-700 dark:bg-gray-800 text-indigo-400 mb-4"
+                >
+                  <img
+                    alt=""
+                    class="w-5"
+                    data-testid="over-image"
+                    src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png"
+                  />
+                </div>
+                <h2
+                  class="text-lg text-white dark:text-gray-100 font-medium title-font mb-2"
+                >
+                  30
+                </h2>
+                <p
+                  class="text-base flex justify-center items-center gap-1/2 flex-col"
+                >
+                  <svg
+                    data-testid="arrow-up"
+                    fill="green"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    width="20"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M12 2L5 9h4v7h6V9h4l-7-7z"
+                    />
+                  </svg>
+                </p>
+              </div>
+            </div>
+            <div
+              class="p-4"
+              data-testid="overview-card-container"
+            >
+              <div
+                class="border border-gray-700 border-opacity-75 p-6 rounded-lg bg-gray-800 dark:bg-gray-900 transition"
+              >
+                <div
+                  class="w-10 h-10 inline-flex items-center justify-center rounded-full bg-gray-700 dark:bg-gray-800 text-indigo-400 mb-4"
+                >
+                  <img
+                    alt=""
+                    class="w-5"
+                    data-testid="over-image"
+                    src="https://cdn-icons-png.flaticon.com/512/733/733547.png"
+                  />
+                </div>
+                <h2
+                  class="text-lg text-white dark:text-gray-100 font-medium title-font mb-2"
+                >
+                  -50
+                </h2>
+                <p
+                  class="text-base flex justify-center items-center gap-1/2 flex-col"
+                >
+                  <svg
+                    data-testid="arrow-down"
+                    fill="red"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    width="16"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M12 22l7-7h-4V8h-6v7H5l7 7z"
+                    />
+                  </svg>
+                </p>
+              </div>
+            </div>
+            <div
+              class="p-4"
+              data-testid="overview-card-container"
+            >
+              <div
+                class="border border-gray-700 border-opacity-75 p-6 rounded-lg bg-gray-800 dark:bg-gray-900 transition"
+              >
+                <div
+                  class="w-10 h-10 inline-flex items-center justify-center rounded-full bg-gray-700 dark:bg-gray-800 text-indigo-400 mb-4"
+                >
+                  <img
+                    alt=""
+                    class="w-5"
+                    data-testid="over-image"
+                    src="https://cdn-icons-png.flaticon.com/512/733/733579.png"
+                  />
+                </div>
+                <h2
+                  class="text-lg text-white dark:text-gray-100 font-medium title-font mb-2"
+                >
+                  20
+                </h2>
+                <p
+                  class="text-base flex justify-center items-center gap-1/2 flex-col"
+                >
+                  <svg
+                    data-testid="arrow-up"
+                    fill="green"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    width="20"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M12 2L5 9h4v7h6V9h4l-7-7z"
+                    />
+                  </svg>
+                </p>
+              </div>
+            </div>
+            <div
+              class="p-4"
+              data-testid="overview-card-container"
+            >
+              <div
+                class="border border-gray-700 border-opacity-75 p-6 rounded-lg bg-gray-800 dark:bg-gray-900 transition"
+              >
+                <div
+                  class="w-10 h-10 inline-flex items-center justify-center rounded-full bg-gray-700 dark:bg-gray-800 text-indigo-400 mb-4"
+                >
+                  <img
+                    alt=""
+                    class="w-5"
+                    data-testid="over-image"
+                    src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png"
+                  />
+                </div>
+                <h2
+                  class="text-lg text-white dark:text-gray-100 font-medium title-font mb-2"
+                >
+                  -100
+                </h2>
+                <p
+                  class="text-base flex justify-center items-center gap-1/2 flex-col"
+                >
+                  <svg
+                    data-testid="arrow-down"
+                    fill="red"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    width="16"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M12 22l7-7h-4V8h-6v7H5l7 7z"
+                    />
+                  </svg>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
