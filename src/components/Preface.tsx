@@ -8,10 +8,10 @@ type PrefaceTypes = {
 const Preface = ({ title, subTitle }: PrefaceTypes): JSX.Element => {
   return (
     <>
-      <h1 className="title-font sm:text-4xl text-3xl mb-4 font-medium text-white dark:text-gray-100">
+      <h1 data-testid="preface-title" className="title-font sm:text-4xl text-3xl mb-4 font-medium text-white dark:text-gray-100">
         {title}
       </h1>
-      <p className="my-5">{subTitle}</p>
+      <p data-testid="preface-sub-title" className="my-5">{subTitle}</p>
       <hr className="text-gray-700 mb-5 dark:text-gray-600" />
     </>
 )};
