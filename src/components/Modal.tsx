@@ -1,4 +1,4 @@
-import React, { type JSX } from "react";
+import React, { type JSX, useEffect } from "react";
 import {
   Description,
   Dialog,
@@ -34,6 +34,14 @@ const Modal = ({
     }
     setIsOpen(false);
   };
+
+  useEffect(() => {
+    if (task) {
+      setUpdateTitle(task.title);
+      setUpdatedStatus(task.status);
+    }
+  }, [task]);
+
   return (
     <Dialog
       open={isOpen}
@@ -82,13 +90,16 @@ const Modal = ({
                   name="status"
                   aria-label="Project status"
                   className="bg-gray-300 p-3 rounded-lg w-full"
-                  value={task?.status.toString()}
+                  value={
+                    type === "create"
+                      ? status.toString()
+                      : updatedStatus?.toString()
+                  } // ✅ use state
                   onChange={
                     type === "create"
                       ? handleChangeStatus
                       : handleChangeUpdatedStatus
                   }
-                  defaultChecked={task?.status}
                 >
                   <option value="true">Done</option>
                   <option value="false">Not Done</option>

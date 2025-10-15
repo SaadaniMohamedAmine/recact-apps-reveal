@@ -18,7 +18,6 @@ const Task = ({ task, removeTask, handleCheckTask, updateTask }: TaskProps) => {
   const check = () => {
     handleCheckTask(task);
   };
-console.log("the task displayed is :", task)
   return (
     <div className="p-2  w-full">
       <div className="h-full flex items-center border-gray-800 border p-4 rounded-lg">
