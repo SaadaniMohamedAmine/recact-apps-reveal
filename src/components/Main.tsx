@@ -45,9 +45,9 @@ const Main = () => {
   };
 
   return (
-    <section className="text-gray-400 bg-gray-900 body-font min-h-screen">
-      <div className="container mx-auto flex px-5 py-24 md:flex-row flex-col items-center">
-        <div className=" flex flex-col md:items-start md:text-left mb-16 md:mb-0 items-center text-center">
+    <section className="text-gray-400 bg-gray-800 body-font min-h-screen">
+      <div className="w-full flex px-5 py-24 justify-center md:items-center flex-col items-center">
+        <div className="max-w-4xl flex flex-col md:items-start md:text-left mb-16 md:mb-0 items-center text-center rounded-md p-10 shadow-2xl bg-gray-900">
           <h1 className="title-font sm:text-4xl text-3xl mb-4 font-medium text-white">
             Todo App List
           </h1>
@@ -69,7 +69,7 @@ const Main = () => {
             handleCheckTask={handleCheckTask}
             updateTask={updateTask}
           />
-          <p className="text-sm mt-2 text-gray-500 mb-8 w-full">
+          <p className="text-sm text-center mt-10 text-gray-500 mb-8 w-full">
             Made By Saadani Mohamed Amine
           </p>
           <div className="flex lg:flex-row md:flex-col text-gray-300"></div>
