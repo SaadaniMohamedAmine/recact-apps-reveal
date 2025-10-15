@@ -40,11 +40,24 @@ const Task = ({ task, removeTask, handleCheckTask, updateTask }: TaskProps) => {
           <p className="text-gray-400 text-xs">{task.date}</p>
         </div>
         <div className="flex gap-3">
-          <FaTrash
-            className="cursor-pointer"
+          <button
+            type="button"
+            aria-label="delete task"
+            title="delete task"
+            className="p-1"
             onClick={() => removeTask(task.id)}
-          />
-          <FaPencilAlt className="cursor-pointer" onClick={openDialog} />
+          >
+            <FaTrash />
+          </button>
+          <button
+            type="button"
+            aria-label="edit task"
+            title="edit task"
+            className="p-1"
+            onClick={openDialog}
+          >
+            <FaPencilAlt />
+          </button>
           <Modal
             type="update"
             isOpen={isOpen}
