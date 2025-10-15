@@ -1,11 +1,17 @@
 import React from "react";
 import Task from "./Task";
+import { ListProps,Task as TaskType } from "../types";
 
-const List = ({ tasks, removeTask, handleCheckTask, updateTask }) => {
+const List = ({
+  tasks,
+  removeTask,
+  handleCheckTask,
+  updateTask,
+}: ListProps) => {
   return (
     <div className="flex flex-col w-full">
       {tasks.length ? (
-        tasks.map((task) => (
+        tasks.map((task: TaskType) => (
           <Task
             key={task.id}
             task={task}

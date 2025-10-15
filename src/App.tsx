@@ -1,7 +1,7 @@
-import React from "react";
+import { type JSX } from "react";
 import Main from "./components/Main";
 
-const App = () => {
+const App = (): JSX.Element => {
   return (
     <>
       <Main />

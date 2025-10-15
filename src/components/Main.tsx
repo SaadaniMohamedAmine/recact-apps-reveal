@@ -2,29 +2,30 @@ import React, { useState } from "react";
 import List from "./List";
 import AddTask from "./AddTask";
 import { ToastContainer } from "react-toastify";
+import { Task as TaskType } from "../types";
 
 const fakeTasks = [
   {
     id: 1,
     title: "Finish React project",
-    done: false,
+    status: false,
     date: "1:45 PM, 09/21/2025",
   },
 ];
 
 const Main = () => {
-  const [tasks, setTasks] = useState(fakeTasks);
+  const [tasks, setTasks] = useState<TaskType[]>(fakeTasks);
   // Add new Task
-  const addNewTask = (task) => {
+  const addNewTask = (task: TaskType) => {
     setTasks((tasks) => [...tasks, task]);
   };
   //Remove task
-  const removeTask = (id) => {
+  const removeTask = (id: number) => {
     setTasks((prevTasks) => prevTasks.filter((task) => task.id !== id));
   };
 
   //check task
-  const handleCheckTask = (task) => {
+  const handleCheckTask = (task: TaskType) => {
     setTasks((prevTasks) =>
       prevTasks.map((item) =>
         item.id === task.id ? { ...item, status: !item.status } : item
@@ -32,24 +33,21 @@ const Main = () => {
     );
   };
 
-const updateTask = (task, { title, status }) => {
-  setTasks((prevTasks) =>
-    prevTasks.map((item) =>
-      item.id === task.id ? { ...item, title, status } : item
-    )
-  );
-};
+  const updateTask = (
+    task: TaskType,
+    { title, status }: { title:string; status:boolean }
+  ) => {
+    setTasks((prevTasks) =>
+      prevTasks.map((item) =>
+        item.id === task.id ? { ...item, title, status } : item
+      )
+    );
+  };
 
   return (
     <section className="text-gray-400 bg-gray-900 body-font min-h-screen">
-      <div
-        className="container mx-auto flex px-5 py-24 md:flex-row flex-col items-center"
-        bis_skin_checked="1"
-      >
-        <div
-          className=" flex flex-col md:items-start md:text-left mb-16 md:mb-0 items-center text-center"
-          bis_skin_checked="1"
-        >
+      <div className="container mx-auto flex px-5 py-24 md:flex-row flex-col items-center">
+        <div className=" flex flex-col md:items-start md:text-left mb-16 md:mb-0 items-center text-center">
           <h1 className="title-font sm:text-4xl text-3xl mb-4 font-medium text-white">
             Todo App List
           </h1>
@@ -66,6 +64,7 @@ const updateTask = (task, { title, status }) => {
           </div>
           <List
             tasks={tasks}
+            //@ts-ignore
             removeTask={removeTask}
             handleCheckTask={handleCheckTask}
             updateTask={updateTask}
@@ -73,15 +72,9 @@ const updateTask = (task, { title, status }) => {
           <p className="text-sm mt-2 text-gray-500 mb-8 w-full">
             Made By Saadani Mohamed Amine
           </p>
-          <div
-            className="flex lg:flex-row md:flex-col text-gray-300"
-            bis_skin_checked="1"
-          ></div>
+          <div className="flex lg:flex-row md:flex-col text-gray-300"></div>
         </div>
-        <div
-          className="lg:max-w-lg lg:w-full md:w-1/2 w-5/6"
-          bis_skin_checked="1"
-        ></div>
+        <div className="lg:max-w-lg lg:w-full md:w-1/2 w-5/6"></div>
       </div>
       <ToastContainer />
     </section>

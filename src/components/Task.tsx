@@ -1,29 +1,27 @@
-import React, { useState } from "react";
+import React, { type JSX, useState } from "react";
 import { FaTrash, FaPencilAlt, FaCheck } from "react-icons/fa";
 import { Checkbox } from "@headlessui/react";
 import Modal from "./Modal";
+import { TaskProps } from "../types";
 
-const Task = ({ task, removeTask, handleCheckTask, updateTask }) => {
+const Task = ({ task, removeTask, handleCheckTask, updateTask }: TaskProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const openDialog = () => setIsOpen(true);
   const [title, setTitle] = useState("");
   const [status, setStatus] = useState(false);
-  const handleChangeTitle = (e) => setTitle(e.target.value);
-  const handleChangeStatus = (e) => {
-    setStatus(e.target.value);
+  const handleChangeTitle = (e: React.ChangeEvent<HTMLInputElement>) =>
+    setTitle(e.target.value);
+  const handleChangeStatus = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    setStatus(e.target.value === "true");
   };
 
   const check = () => {
     handleCheckTask(task);
   };
 
-
   return (
-    <div className="p-2  w-full" bis_skin_checked="1">
-      <div
-        className="h-full flex items-center border-gray-800 border p-4 rounded-lg"
-        bis_skin_checked="1"
-      >
+    <div className="p-2  w-full">
+      <div className="h-full flex items-center border-gray-800 border p-4 rounded-lg">
         <Checkbox
           checked={task.status}
           onChange={check}
@@ -31,7 +29,7 @@ const Task = ({ task, removeTask, handleCheckTask, updateTask }) => {
         >
           <FaCheck className="hidden size-4 fill-black group-data-checked:block" />
         </Checkbox>
-        <div className="flex-grow" bis_skin_checked="1">
+        <div className="flex-grow">
           <h2
             className={`text-white title-font font-medium ${
               task.status ? "line-through" : ""

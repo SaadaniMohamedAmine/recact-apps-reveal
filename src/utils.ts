@@ -1,4 +1,4 @@
-export const formatDate = () => {
+export const formatDate = (): string => {
   return new Date().toLocaleString("en-US", {
     month: "2-digit",
     day: "2-digit",

@@ -4,15 +4,17 @@ import { v4 as uuidv4 } from "uuid";
 import { toast } from "react-toastify";
 import { formatDate } from "../utils";
 import Modal from "./Modal";
+import { AddTaskProps } from "../types";
 
-const AddTask = ({ addNewTask }) => {
+const AddTask = ({ addNewTask }: AddTaskProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const openDialog = () => setIsOpen(true);
   const [title, setTitle] = useState("");
   const [status, setStatus] = useState(false);
-  const handleChangeTitle = (e) => setTitle(e.target.value);
-  const handleChangeStatus = (e) => {
-    setStatus(e.target.value);
+  const handleChangeTitle = (e: React.ChangeEvent<HTMLInputElement>) =>
+    setTitle(e.target.value);
+  const handleChangeStatus = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    setStatus(e.target.value === "true");
   };
 
   const handleAddNewTask = () => {
