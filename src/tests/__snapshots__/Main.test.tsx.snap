@@ -1,0 +1,166 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Main Component > matches snapshot 1`] = `
+<DocumentFragment>
+  <section
+    class="text-gray-400 bg-gray-800 body-font min-h-screen"
+  >
+    <div
+      class="w-full flex px-5 py-24 justify-center md:items-center flex-col items-center"
+    >
+      <div
+        class="max-w-4xl flex flex-col md:items-start md:text-left mb-16 md:mb-0 items-center text-center rounded-md p-10 shadow-2xl bg-gray-900"
+      >
+        <h1
+          class="title-font sm:text-4xl text-3xl mb-4 font-medium text-white"
+        >
+          Todo App List
+        </h1>
+        <p
+          class="mb-8 leading-relaxed"
+        >
+          This is a modern To-Do application designed to help users stay organized and productive. With this app, users can easily add new tasks, update existing ones, delete tasks they no longer need, and mark tasks as achieved once completed. It provides a simple yet effective way to manage daily activities and keep track of progress in a structured manner.
+        </p>
+        <div
+          class="py-5"
+        >
+          <div
+            class="flex gap-5 justify-center items-center"
+          >
+            <p>
+              Add Task
+            </p>
+            <button
+              class="inline-flex items-center gap-3 text-white cursor-pointer bg-indigo-500 border-0 py-1 px-6 focus:outline-none hover:bg-indigo-600 rounded text-lg"
+            >
+              <svg
+                fill="currentColor"
+                height="1em"
+                stroke="currentColor"
+                stroke-width="0"
+                viewBox="0 0 24 24"
+                width="1em"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M0 0h24v24H0z"
+                  fill="none"
+                />
+                <path
+                  d="M22 5.18 10.59 16.6l-4.24-4.24 1.41-1.41 2.83 2.83 10-10L22 5.18zM12 20c-4.41 0-8-3.59-8-8s3.59-8 8-8c1.57 0 3.04.46 4.28 1.25l1.45-1.45A10.02 10.02 0 0 0 12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c1.73 0 3.36-.44 4.78-1.22l-1.5-1.5c-1 .46-2.11.72-3.28.72zm7-5h-3v2h3v3h2v-3h3v-2h-3v-3h-2v3z"
+                />
+              </svg>
+               New
+            </button>
+          </div>
+        </div>
+        <div
+          class="flex flex-col w-full"
+        >
+          <div
+            class="p-2  w-full"
+          >
+            <div
+              class="h-full flex items-center border-gray-800 border p-4 rounded-lg"
+            >
+              <span
+                aria-checked="false"
+                class="group size-6 mr-5 rounded-md bg-white/10 p-1 ring-1 ring-white/15 ring-inset focus:not-data-focus:outline-none data-checked:bg-white data-focus:outline data-focus:outline-offset-2 data-focus:outline-white"
+                data-headlessui-state=""
+                id="headlessui-checkbox-«rr»"
+                role="checkbox"
+                tabindex="0"
+              >
+                <svg
+                  class="hidden size-4 fill-black group-data-checked:block"
+                  fill="currentColor"
+                  height="1em"
+                  stroke="currentColor"
+                  stroke-width="0"
+                  viewBox="0 0 512 512"
+                  width="1em"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z"
+                  />
+                </svg>
+              </span>
+              <div
+                class="flex-grow"
+              >
+                <h2
+                  class="text-white title-font font-medium "
+                >
+                  Finish React project
+                </h2>
+                <p
+                  class="text-gray-400 text-xs"
+                >
+                  1:45 PM, 09/21/2025
+                </p>
+              </div>
+              <div
+                class="flex gap-3"
+              >
+                <button
+                  aria-label="delete task"
+                  class="p-1"
+                  title="delete task"
+                  type="button"
+                >
+                  <svg
+                    fill="currentColor"
+                    height="1em"
+                    stroke="currentColor"
+                    stroke-width="0"
+                    viewBox="0 0 448 512"
+                    width="1em"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M432 32H312l-9.4-18.7A24 24 0 0 0 281.1 0H166.8a23.72 23.72 0 0 0-21.4 13.3L136 32H16A16 16 0 0 0 0 48v32a16 16 0 0 0 16 16h416a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16zM53.2 467a48 48 0 0 0 47.9 45h245.8a48 48 0 0 0 47.9-45L416 128H32z"
+                    />
+                  </svg>
+                </button>
+                <button
+                  aria-label="edit task"
+                  class="p-1"
+                  title="edit task"
+                  type="button"
+                >
+                  <svg
+                    fill="currentColor"
+                    height="1em"
+                    stroke="currentColor"
+                    stroke-width="0"
+                    viewBox="0 0 512 512"
+                    width="1em"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M497.9 142.1l-46.1 46.1c-4.7 4.7-12.3 4.7-17 0l-111-111c-4.7-4.7-4.7-12.3 0-17l46.1-46.1c18.7-18.7 49.1-18.7 67.9 0l60.1 60.1c18.8 18.7 18.8 49.1 0 67.9zM284.2 99.8L21.6 362.4.4 483.9c-2.9 16.4 11.4 30.6 27.8 27.8l121.5-21.3 262.6-262.6c4.7-4.7 4.7-12.3 0-17l-111-111c-4.8-4.7-12.4-4.7-17.1 0zM124.1 339.9c-5.5-5.5-5.5-14.3 0-19.8l154-154c5.5-5.5 14.3-5.5 19.8 0s5.5 14.3 0 19.8l-154 154c-5.5 5.5-14.3 5.5-19.8 0zM88 424h48v36.3l-64.5 11.3-31.1-31.1L51.7 376H88v48z"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p
+          class="text-sm text-center mt-10 text-gray-500 mb-8 w-full"
+        >
+          Made By Saadani Mohamed Amine
+        </p>
+        <div
+          class="flex lg:flex-row md:flex-col text-gray-300"
+        />
+      </div>
+      <div
+        class="lg:max-w-lg lg:w-full md:w-1/2 w-5/6"
+      />
+    </div>
+    <div />
+  </section>
+</DocumentFragment>
+`;
