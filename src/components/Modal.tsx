@@ -50,7 +50,7 @@ const Modal = ({
           </Description>
           <div>
             <div className="flex flex-col w-full gap-5">
-              <div className="relative md:w-full lg:w-full xl:w-1/2 w-2/4">
+              <div className="relative md:w-full lg:w-full">
                 <label htmlFor="title" className="leading-7 text-sm text-gray-500">
                   Title
                 </label>
