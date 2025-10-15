@@ -3,13 +3,13 @@
 exports[`App Component > matches snapshot 1`] = `
 <DocumentFragment>
   <section
-    class="text-gray-400 bg-gray-900 body-font min-h-screen"
+    class="text-gray-400 bg-gray-800 body-font min-h-screen"
   >
     <div
-      class="container mx-auto flex px-5 py-24 md:flex-row flex-col items-center"
+      class="w-full flex px-5 py-24 justify-center md:items-center flex-col items-center"
     >
       <div
-        class=" flex flex-col md:items-start md:text-left mb-16 md:mb-0 items-center text-center"
+        class="max-w-4xl flex flex-col md:items-start md:text-left mb-16 md:mb-0 items-center text-center rounded-md p-10 shadow-2xl bg-gray-900"
       >
         <h1
           class="title-font sm:text-4xl text-3xl mb-4 font-medium text-white"
@@ -148,7 +148,7 @@ exports[`App Component > matches snapshot 1`] = `
           </div>
         </div>
         <p
-          class="text-sm mt-2 text-gray-500 mb-8 w-full"
+          class="text-sm text-center mt-10 text-gray-500 mb-8 w-full"
         >
           Made By Saadani Mohamed Amine
         </p>
