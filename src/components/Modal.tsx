@@ -1,4 +1,4 @@
-import React,{type JSX} from "react";
+import React, { type JSX } from "react";
 import {
   Description,
   Dialog,
@@ -7,7 +7,7 @@ import {
   Select,
 } from "@headlessui/react";
 import { useState } from "react";
-import {ModalProps} from "../types"
+import { ModalProps } from "../types";
 
 const Modal = ({
   type,
@@ -19,11 +19,13 @@ const Modal = ({
   handleChangeStatus,
   handlerAction,
   task,
-}:ModalProps):JSX.Element => {
+}: ModalProps): JSX.Element => {
   const [updateTitle, setUpdateTitle] = useState(task?.title);
-  const handleChangeUpdateTitle = (e:React.ChangeEvent<HTMLInputElement>) => setUpdateTitle(e.target.value);
+  const handleChangeUpdateTitle = (e: React.ChangeEvent<HTMLInputElement>) =>
+    setUpdateTitle(e.target.value);
   const [updatedStatus, setUpdatedStatus] = useState(task?.status);
-  const handleChangeUpdatedStatus = (e: React.ChangeEvent<HTMLSelectElement>) => setUpdatedStatus(e.target.value === "true");
+  const handleChangeUpdatedStatus = (e: React.ChangeEvent<HTMLSelectElement>) =>
+    setUpdatedStatus(e.target.value === "true");
   const handlerManip = () => {
     if (type === "update") {
       handlerAction(task, { title: updateTitle, status: updatedStatus });
@@ -33,7 +35,7 @@ const Modal = ({
     setIsOpen(false);
   };
   return (
-   <Dialog
+    <Dialog
       open={isOpen}
       onClose={() => setIsOpen(false)}
       className="relative z-50 p-8"
@@ -51,7 +53,10 @@ const Modal = ({
           <div>
             <div className="flex flex-col w-full gap-5">
               <div className="relative md:w-full lg:w-full">
-                <label htmlFor="title" className="leading-7 text-sm text-gray-500">
+                <label
+                  htmlFor="title"
+                  className="leading-7 text-sm text-gray-500"
+                >
                   Title
                 </label>
                 <input
@@ -60,18 +65,30 @@ const Modal = ({
                   name="title"
                   value={type === "create" ? title : updateTitle}
                   placeholder="Write new title"
-                  onChange={type === "create" ? handleChangeTitle : handleChangeUpdateTitle}
+                  onChange={
+                    type === "create"
+                      ? handleChangeTitle
+                      : handleChangeUpdateTitle
+                  }
                   className="w-full bg-gray-100 rounded border border-gray-200 focus:ring-2 focus:ring-gray-200 outline-none text-black text-sm py-1 px-3"
                 />
-                <label htmlFor="status" className="leading-7 text-sm text-gray-500">
+                <label
+                  htmlFor="status"
+                  className="leading-7 text-sm text-gray-500"
+                >
                   Status
                 </label>
                 <Select
                   name="status"
                   aria-label="Project status"
                   className="bg-gray-300 p-3 rounded-lg w-full"
-                  value={type === "create" ? status.toString() : updatedStatus?.toString()}
-                  onChange={type === "create" ? handleChangeStatus : handleChangeUpdatedStatus}
+                  value={task?.status.toString()}
+                  onChange={
+                    type === "create"
+                      ? handleChangeStatus
+                      : handleChangeUpdatedStatus
+                  }
+                  defaultChecked={task?.status}
                 >
                   <option value="true">Done</option>
                   <option value="false">Not Done</option>
