@@ -1,0 +1,10 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`App component > matches snapshot 1`] = `
+<DocumentFragment>
+  <div
+    data-testid="main-component"
+  />
+   
+</DocumentFragment>
+`;
